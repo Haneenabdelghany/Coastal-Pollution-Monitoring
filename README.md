@@ -10,6 +10,8 @@ validation and visualization, mathematical formulation, the three objectives,
 R1 constraint checks, MOPSO with locally defined support utilities, individual
 discussion material, and the Explainable Objective Functions (XOF) bonus.
 It contains no comparative algorithms or team-wide experimental protocol.
+An explicitly separate MOPSO-only study uses the assignment's optimizer seeds
+0--4 without replacing the original seed-0 demonstration.
 
 ## Execute
 
@@ -40,6 +42,15 @@ The one R1 application run uses seed 0 and exactly 3,000 objective-vector
 evaluations: 30 initial candidates plus 99 updates of 30. All infeasible
 candidates consume the same budget. Archive capacity is 100. Focused
 verification runs are separate from this application budget.
+
+The additional optimizer runs use seeds 1, 2, 3 and 4 on the unchanged
+seed-2611 instance, each with its own 3,000-evaluation ledger and archive.
+`results\csv\r1_reproducibility_runs.csv` records feasible counts, archive
+sizes, per-objective ranges and runtime. The accompanying summary reports
+median/IQR and sample standard deviation. This is descriptive optimizer-seed
+variability, not cross-algorithm benchmarking or evidence of global optimality.
+Runtime excludes post-run validation and XOF; timing in retained baseline
+artifacts can differ from timing measured in a later verification execution.
 
 ## XOF
 
@@ -76,8 +87,26 @@ dominance, archive pruning, deterministic MOPSO, fixed budgets, XOF identities,
 and unchanged optimization/data state after explanation.
 
 This is a normalized synthetic scenario, not calibrated coastal detection or
-safety. One run cannot establish optimizer superiority. Small outage effects
+safety. Five seeds on one fixed instance cannot establish optimizer superiority
+or generalization to other scenarios. Small outage effects
 do not establish redundancy; local sensitivity depends on feasible offsets.
 The repository's earlier implementation was removed in a dedicated cleanup
 commit. History remains available, but no earlier implementation or generated
 output is included in the new main tree.
+
+## Submission evidence
+
+The six existing R1 figures are retained. The required seventh figure,
+`r1_objective_slice.png`, shows a two-coordinate objective landscape with the
+other five stations fixed; workbook cell B37 explicitly requires this slice.
+The final cell validates exact filenames and decodes every image.
+
+[R1 execution report](docs/r1_results.md) contains the baseline, XOF and
+separate reproducibility results. [Individual discussion preparation](docs/r1_discussion.md)
+contains concise model answers. [Quality audit](docs/r1_audit.md) documents
+the changes, evidence and remaining limitations.
+
+Before course submission, write and verify the personal contribution statement
+(at most 150 words) and rehearse the five-minute discussion. This R1 package is
+not the full-team submission; its scope deliberately excludes other assigned
+algorithm and experiment responsibilities.

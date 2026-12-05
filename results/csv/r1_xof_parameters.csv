@@ -1,2 +1,2 @@
 data_seed,data_fingerprint,offset_step,offset_max,fine_difference_step,coarse_difference_step,low_service_threshold,numeric_validation_seconds,optimization_evaluations_added
-2611,12179e82c221690619a34c25df61913234e1725d04d2f81b6f31dc1cfdd5a0d4,0.005,0.015,0.005,0.01,0.5,0.06234089999998105,0
+2611,12179e82c221690619a34c25df61913234e1725d04d2f81b6f31dc1cfdd5a0d4,0.005,0.015,0.005,0.01,0.5,0.06248330000016722,0

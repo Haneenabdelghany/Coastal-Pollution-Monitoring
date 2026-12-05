@@ -5,8 +5,11 @@ check,status
 "R1 local dominance, duplicate removal, crowding, fallback and archive pruning",passed
 "Deterministic 300-evaluation MOPSO, velocity bound and infeasible-budget accounting",passed
 "One full R1 run: 30 initial candidates plus 99 updates, feasible Pareto archive",passed
-R1 objective landscape leaves the application evaluation ledger unchanged,passed
+"Required 2D slice keeps five stations, data and application budget fixed",passed
 "R1 live change leaves the original coordinates, data and application budget intact",passed
 "XOF direct identities, outages, relocation masking and all six stations",passed
 "XOF preserves original layouts, MOPSO state, data and global randomness",passed
-"Final R1 data, application budget, XOF state and seven generated figures",passed
+"Original seed0 values, independent archived objectives, proposal accounting and local archive behavior",passed
+"Reported slope denominators, valid stencils, hourly XOF accounting and preserved state",passed
+MOPSO seeds0-4 have separate budgets and archives and preserve the original run/data/random state,passed
+"Final R1 data, application budget, XOF state and seven verified figures",passed
