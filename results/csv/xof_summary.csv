@@ -1,3 +1,0 @@
-layout,seed,f1,f2,f3,worst_hour,low_service_nodes,proposals,feasible,reported_slopes,official_posthoc_evaluations,outage_counterfactuals
-risk_cap_rule,0,0.48681291129492715,0.2917188341915898,0.25339325267473645,1,15,486,486,24,973,6
-minimum_exposure,0,0.8320924372132249,0.031558654437756774,0.4119690329019626,3,27,486,285,9,571,6
