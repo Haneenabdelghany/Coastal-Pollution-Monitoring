@@ -1,0 +1,12 @@
+check,status
+"Assigned data dimensions, finite ranges, regeneration and saved instance",passed
+"Independent f1/f3 calculation, bilinear f2 and invalid-input rejection",passed
+"Map, separation, exclusion, exact-threshold and tolerance checks",passed
+"R1 local dominance, duplicate removal, crowding, fallback and archive pruning",passed
+"Deterministic 300-evaluation MOPSO, velocity bound and infeasible-budget accounting",passed
+"One full R1 run: 30 initial candidates plus 99 updates, feasible Pareto archive",passed
+R1 objective landscape leaves the application evaluation ledger unchanged,passed
+"R1 live change leaves the original coordinates, data and application budget intact",passed
+"XOF direct identities, outages, relocation masking and all six stations",passed
+"XOF preserves original layouts, MOPSO state, data and global randomness",passed
+"Final R1 data, application budget, XOF state and seven generated figures",passed

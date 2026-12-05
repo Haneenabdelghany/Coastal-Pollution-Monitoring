@@ -1,0 +1,73 @@
+station,coordinate,objective,slope,status,layout
+1,x,f1,-0.25623888932315153,valid central estimate,minimum_unmet
+1,x,f2,0.2807665065961501,valid central estimate,minimum_unmet
+1,x,f3,0.048942855156908216,valid central estimate,minimum_unmet
+1,y,f1,0.07551419685076222,valid central estimate,minimum_unmet
+1,y,f2,-0.5648076025863369,valid central estimate,minimum_unmet
+1,y,f3,-0.10720512457855214,valid central estimate,minimum_unmet
+2,x,f1,0.25269111024567303,valid central estimate,minimum_unmet
+2,x,f2,-0.6832990498020192,valid central estimate,minimum_unmet
+2,x,f3,-0.10362869737484126,valid central estimate,minimum_unmet
+2,y,f1,0.4780868913195846,valid central estimate,minimum_unmet
+2,y,f2,,sampled branch changes,minimum_unmet
+2,y,f3,0.056099020121710974,valid central estimate,minimum_unmet
+3,x,f1,,sampled branch changes,minimum_unmet
+3,x,f2,,sampled branch changes,minimum_unmet
+3,x,f3,-0.07958430977426101,valid central estimate,minimum_unmet
+3,y,f1,-0.6366453858374088,valid central estimate,minimum_unmet
+3,y,f2,,sampled branch changes,minimum_unmet
+3,y,f3,-0.08691704933171118,valid central estimate,minimum_unmet
+4,x,f1,,infeasible stencil,minimum_unmet
+4,x,f2,,infeasible stencil,minimum_unmet
+4,x,f3,,infeasible stencil,minimum_unmet
+4,y,f1,,infeasible stencil,minimum_unmet
+4,y,f2,,infeasible stencil,minimum_unmet
+4,y,f3,,infeasible stencil,minimum_unmet
+5,x,f1,-0.19425440904274893,valid central estimate,minimum_unmet
+5,x,f2,0.2514579426045327,valid central estimate,minimum_unmet
+5,x,f3,-0.06528715213791336,valid central estimate,minimum_unmet
+5,y,f1,0.15789015928655004,valid central estimate,minimum_unmet
+5,y,f2,-0.34621565651399566,valid central estimate,minimum_unmet
+5,y,f3,-0.09810501873295518,valid central estimate,minimum_unmet
+6,x,f1,-0.22309806040577973,valid central estimate,minimum_unmet
+6,x,f2,-0.6014816881211499,valid central estimate,minimum_unmet
+6,x,f3,-0.05929924132513087,valid central estimate,minimum_unmet
+6,y,f1,0.08254916681494917,valid central estimate,minimum_unmet
+6,y,f2,,sampled branch changes,minimum_unmet
+6,y,f3,0.10184153536328677,valid central estimate,minimum_unmet
+1,x,f1,,sampled branch changes,minimum_exposure
+1,x,f2,0.11020293893979904,valid central estimate,minimum_exposure
+1,x,f3,-0.005231810632652656,valid central estimate,minimum_exposure
+1,y,f1,,sampled branch changes,minimum_exposure
+1,y,f2,,sampled branch changes,minimum_exposure
+1,y,f3,,step-size disagreement,minimum_exposure
+2,x,f1,0.06286603046496975,valid central estimate,minimum_exposure
+2,x,f2,0.28091667167194356,valid central estimate,minimum_exposure
+2,x,f3,0.05769274509876687,valid central estimate,minimum_exposure
+2,y,f1,-0.36774007785814744,valid central estimate,minimum_exposure
+2,y,f2,,sampled branch changes,minimum_exposure
+2,y,f3,-0.10275934593191316,valid central estimate,minimum_exposure
+3,x,f1,,sampled branch changes,minimum_exposure
+3,x,f2,0.5589648102251862,valid central estimate,minimum_exposure
+3,x,f3,0.010180544724369689,valid central estimate,minimum_exposure
+3,y,f1,,sampled branch changes,minimum_exposure
+3,y,f2,,sampled branch changes,minimum_exposure
+3,y,f3,0.1174103251557368,valid central estimate,minimum_exposure
+4,x,f1,0.6210682401700307,valid central estimate,minimum_exposure
+4,x,f2,,sampled branch changes,minimum_exposure
+4,x,f3,-0.02244801113884254,valid central estimate,minimum_exposure
+4,y,f1,-0.1394327297910447,valid central estimate,minimum_exposure
+4,y,f2,0.0007626770916771552,valid central estimate,minimum_exposure
+4,y,f3,-0.11569253567595694,valid central estimate,minimum_exposure
+5,x,f1,0.10462089308487243,valid central estimate,minimum_exposure
+5,x,f2,-0.14451380951526344,valid central estimate,minimum_exposure
+5,x,f3,-0.01746156134652954,valid central estimate,minimum_exposure
+5,y,f1,,infeasible stencil,minimum_exposure
+5,y,f2,,infeasible stencil,minimum_exposure
+5,y,f3,,infeasible stencil,minimum_exposure
+6,x,f1,0.03728891527918776,valid central estimate,minimum_exposure
+6,x,f2,,sampled branch changes,minimum_exposure
+6,x,f3,0.07848994107721163,valid central estimate,minimum_exposure
+6,y,f1,0.08189951945939411,valid central estimate,minimum_exposure
+6,y,f2,-0.49701548613688695,valid central estimate,minimum_exposure
+6,y,f3,-0.08790603150668208,valid central estimate,minimum_exposure
