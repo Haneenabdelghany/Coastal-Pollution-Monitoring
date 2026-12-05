@@ -37,3 +37,17 @@ Generated evidence includes `runs.csv`, `archives.csv`, `convergence.csv`,
 `summary.csv`, `risk_cap.csv`, and `stress_archive.csv`. Archive rows include
 method, seed, all objectives, coordinates and violation; run metrics join on
 method and seed. The selected coordinates are exported separately.
+
+## XOF post-optimization checks
+
+Keep the R1 bonus after the 18 baseline sections. It reads feasible archived
+placements and uses the existing feasibility and objective functions for
+six-station relocations. Its five-survivor outage function implements a
+separate policy; do not pass those layouts to the official evaluator or count
+their results in the optimizer budget.
+
+For an XOF-only change, execute the complete notebook in a separate working
+directory to avoid rewriting the committed baseline artifacts. Compare the
+new baseline CSVs against the committed versions, excluding measured runtime.
+Check deterministic `xof_` tables separately from the timing field in
+`xof_parameters.csv`, and publish only the relevant XOF evidence.

@@ -1,0 +1,73 @@
+station,axis,objective,slope,status,layout
+1,x,f1,-0.2130345462646288,central estimate,risk_cap_rule
+1,x,f2,,sampled branch change,risk_cap_rule
+1,x,f3,0.05896938909386584,central estimate,risk_cap_rule
+1,y,f1,-0.03570786840281226,central estimate,risk_cap_rule
+1,y,f2,,sampled branch change,risk_cap_rule
+1,y,f3,-0.10203357011737135,central estimate,risk_cap_rule
+2,x,f1,-0.5441236165613927,central estimate,risk_cap_rule
+2,x,f2,,sampled branch change,risk_cap_rule
+2,x,f3,-0.08193924823609589,central estimate,risk_cap_rule
+2,y,f1,-0.7861523120890723,central estimate,risk_cap_rule
+2,y,f2,,sampled branch change,risk_cap_rule
+2,y,f3,-0.0847012434609995,central estimate,risk_cap_rule
+3,x,f1,0.052929406653423605,central estimate,risk_cap_rule
+3,x,f2,,sampled branch change,risk_cap_rule
+3,x,f3,-0.1178215588572562,central estimate,risk_cap_rule
+3,y,f1,-0.5152779378097883,central estimate,risk_cap_rule
+3,y,f2,,sampled branch change,risk_cap_rule
+3,y,f3,-0.0026391650248314136,central estimate,risk_cap_rule
+4,x,f1,0.10413056548290722,central estimate,risk_cap_rule
+4,x,f2,,sampled branch change,risk_cap_rule
+4,x,f3,0.008790341482778352,central estimate,risk_cap_rule
+4,y,f1,-0.14882005879037763,central estimate,risk_cap_rule
+4,y,f2,,sampled branch change,risk_cap_rule
+4,y,f3,-0.11752239850487123,central estimate,risk_cap_rule
+5,x,f1,-0.08810825510969233,central estimate,risk_cap_rule
+5,x,f2,,sampled branch change,risk_cap_rule
+5,x,f3,-0.05403146934900849,central estimate,risk_cap_rule
+5,y,f1,0.23480022836195324,central estimate,risk_cap_rule
+5,y,f2,,sampled branch change,risk_cap_rule
+5,y,f3,0.10473233724075381,central estimate,risk_cap_rule
+6,x,f1,-0.03459783311094422,central estimate,risk_cap_rule
+6,x,f2,,sampled branch change,risk_cap_rule
+6,x,f3,0.010970740480503727,central estimate,risk_cap_rule
+6,y,f1,-0.15889645831192456,central estimate,risk_cap_rule
+6,y,f2,,sampled branch change,risk_cap_rule
+6,y,f3,0.11733887543301513,central estimate,risk_cap_rule
+1,x,f1,,infeasible stencil,minimum_exposure
+1,x,f2,,infeasible stencil,minimum_exposure
+1,x,f3,,infeasible stencil,minimum_exposure
+1,y,f1,,sampled branch change,minimum_exposure
+1,y,f2,,sampled branch change,minimum_exposure
+1,y,f3,-0.03719364796458402,central estimate,minimum_exposure
+2,x,f1,,infeasible stencil,minimum_exposure
+2,x,f2,,infeasible stencil,minimum_exposure
+2,x,f3,,infeasible stencil,minimum_exposure
+2,y,f1,,sampled branch change,minimum_exposure
+2,y,f2,-0.0019482346595017797,central estimate,minimum_exposure
+2,y,f3,0.06541664260690805,central estimate,minimum_exposure
+3,x,f1,0.0,central estimate,minimum_exposure
+3,x,f2,,sampled branch change,minimum_exposure
+3,x,f3,0.08101807972741848,central estimate,minimum_exposure
+3,y,f1,,infeasible stencil,minimum_exposure
+3,y,f2,,infeasible stencil,minimum_exposure
+3,y,f3,,infeasible stencil,minimum_exposure
+4,x,f1,,infeasible stencil,minimum_exposure
+4,x,f2,,infeasible stencil,minimum_exposure
+4,x,f3,,infeasible stencil,minimum_exposure
+4,y,f1,,infeasible stencil,minimum_exposure
+4,y,f2,,infeasible stencil,minimum_exposure
+4,y,f3,,infeasible stencil,minimum_exposure
+5,x,f1,,sampled branch change,minimum_exposure
+5,x,f2,,sampled branch change,minimum_exposure
+5,x,f3,0.08451219667483523,central estimate,minimum_exposure
+5,y,f1,0.0006696588710553009,central estimate,minimum_exposure
+5,y,f2,,sampled branch change,minimum_exposure
+5,y,f3,-0.08213280304723014,central estimate,minimum_exposure
+6,x,f1,,infeasible stencil,minimum_exposure
+6,x,f2,,infeasible stencil,minimum_exposure
+6,x,f3,,infeasible stencil,minimum_exposure
+6,y,f1,,sampled branch change,minimum_exposure
+6,y,f2,,sampled branch change,minimum_exposure
+6,y,f3,0.0051400519090138985,central estimate,minimum_exposure

@@ -31,7 +31,7 @@ repository root so the notebook's relative output paths resolve correctly.
 
 | Role | Member | Student ID | Assigned responsibility |
 |---|---|---|---|
-| R1 | Haneen Magdy Ata El-Ghany | 231000549 | Data, formulation, MOPSO |
+| R1 | Haneen Magdy Ata El-Ghany | 231000549 | Data, formulation, MOPSO, XOF bonus |
 | R2 | Khaled Tahawy Mohamed Metwally | 231003483 | MOGWO, shared optimization |
 | R3 | Ziyad Yasser Atef Azzaz | 231002972 | Experiments, decision analysis |
 
@@ -54,6 +54,35 @@ specifies `[-0.2, 0.2]`. The notebook retains the explicitly requested `2.0`
 limit in a visible configuration constant. This is a departure from the
 workbook and should be resolved with the instructor before official submission.
 Changing this constant requires rerunning all experiments.
+
+## Explainable Objective Functions (XOF)
+
+The notebook's R1 bonus explains *why* two feasible placements from the
+median-final-hypervolume MOPSO run behave differently. It runs after
+optimization, adds no objective, and consumes none of the official budget.
+The two layouts are selected by the risk-cap rule and by minimum exposure.
+
+- **Attribution:** Nearest-station Gaussian service partitions served and
+  residual hourly demand. The residual shares sum to `f1` at the same global
+  worst hour; they are not removal effects. Bilinearly interpolated station
+  risk and normalized depot distances add up to `f2` and `f3`, respectively.
+- **Outage:** Disable one station without moving the other five. Demand uses
+  the nearest survivor, exposure is the survivors' mean, and only active
+  deployment distances count under the original normalization. This is
+  an immediate counterfactual, not re-optimization or recovery of sunk costs.
+- **Relocation:** Move one station at a time on a ±0.020 normalized grid with
+  0.005 spacing. The official evaluator scores only feasible proposals.
+  Central slopes are withheld if feasibility or local stability checks fail.
+
+The `xof_` figures show direct shares, signed outages and rankings, hourly
+accounting, spatial attribution, and relocation changes and feasibility.
+The [XOF summary](results/csv/xof_summary.csv) reports 12 outages and 972
+relocation proposals (771 feasible). Numeric analysis and validation took
+about 0.03 seconds in the recorded run, excluding plotting and export.
+Assertions check all six stations, objective identities, independently
+recomputed outages, relocation feasibility, and unchanged dataset and MOPSO
+state. Results depend on the sampled layouts and grid; a small outage effect
+does not establish operational redundancy.
 
 ## Contents
 

@@ -4,7 +4,7 @@ Team S2-03 follows the official three-member allocation.
 
 | Role | Member | Student ID | Notebook integration ownership |
 |---|---|---|---|
-| R1 | Haneen Magdy Ata El-Ghany | 231000549 | Sections 3--5 and 8; data visualizations and shared objective interface |
+| R1 | Haneen Magdy Ata El-Ghany | 231000549 | Sections 3--5 and 8; data visualizations, shared objective interface, and XOF bonus |
 | R2 | Khaled Tahawy Mohamed Metwally | 231003483 | Sections 6--7 and 9; constraints, archive and wolf update |
 | R3 | Ziyad Yasser Atef Azzaz | 231002972 | Sections 10--18; baseline, sanity check, experiments and interpretation |
 
