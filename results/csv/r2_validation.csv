@@ -1,0 +1,10 @@
+check_id,check,status
+1,Loaded data/r1_instance.npz and verified exact SHA-256 parity with seed-2611 generator,passed
+2,"Verified map bounds, clipping, exact 0.08 separation, 0.09 exclusion clearance, and 1e-9 tolerance",passed
+3,"Verified Pareto dominance, crowding distance, duplicate removal, capacity-100 pruning, and leader fallback",passed
+4,Deterministic 300-evaluation MOGWO smoke test and archive invariants passed,passed
+5,"Executed official 3,000-evaluation Seed-0 MOGWO run and verified archive reconstruction",passed
+6,"Completed 5-seed MOGWO reproducibility study (Seeds 0–4, 3,000 evaluations each)",passed
+7,Verified bitwise R1 MOPSO archive parity (max diff < 1e-12) and 3-method shared interface integration,passed
+8,Executed R2 live leader-selection and constraint-modification demos without mutating stored state,passed
+9,"Verified all 8 R2 figures, 10 R2 CSVs, untouched seed-2611 dataset, and preserved global RNG state",passed

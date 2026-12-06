@@ -110,3 +110,35 @@ Before course submission, write and verify the personal contribution statement
 (at most 150 words) and rehearse the five-minute discussion. This R1 package is
 not the full-team submission; its scope deliberately excludes other assigned
 algorithm and experiment responsibilities.
+
+---
+
+# Coastal Pollution Monitoring - R2 (MOGWO & Shared Optimization)
+
+**R2: Khaled Tahawy Mohamed Metwally, student ID 231003483 | Team S2-03 | Dataset seed 2611**
+
+Role R2 builds directly on the unmodified R1 seed-2611 foundation (`data/r1_instance.npz`) without altering any `r1_*` source, dataset, table, figure, or document. It implements:
+
+- **Multi-Objective Grey Wolf Optimizer (`src/coastal_monitoring/mogwo.py`):** 30 wolves in `[0, 1]^12`, 3 archive leaders (`alpha`, `beta`, `delta`) selected per wolf via crowding-distance tournaments, linear encircling parameter `a` decreasing from `2.0` to `0.0` across `99` updates (`30 + 99 × 30 = 3,000` evaluations per run).
+- **Feasibility checks & constraint violation (`src/coastal_monitoring/constraints.py`):** Map-boundary clipping to `[0, 1]`, pairwise station separation (`>= 0.08`), forbidden-zone clearance (`>= 0.09`), and exact feasibility threshold (`V <= 1e-9`).
+- **Feasibility-first Pareto dominance & crowding distance (`src/coastal_monitoring/pareto.py`):** Deb-style feasibility-first ordering, 3-objective minimization Pareto dominance, seeded tie-breaking, and range-normalized crowding distance with zero-range handling and boundary-extreme (`+inf`) preservation.
+- **Shared external Pareto archive (`src/coastal_monitoring/archive.py`):** Capacity-100 feasible non-dominated archive with exact duplicate removal, sequential smallest-crowding pruning, and verified small/empty-archive least-violation leader fallback.
+- **Shared interface integration (`src/coastal_monitoring/shared_interfaces.py`):** Unified `EvaluationLedger` and archive interface integrated and verified against both **MOPSO** (R1 bitwise archive parity check: `max |diff| < 1e-16`) and **Uniform Random Search** (R3 baseline interface smoke test).
+
+## Execute R2 Tests & Notebook
+
+From the repository root using Python 3.11+:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_R2.ipynb
+```
+
+## R2 Evidence & Documentation
+
+- **Executable R2 notebook:** `Coastal_Pollution_Monitoring_R2.ipynb`
+- **R2 CSV tables (`10`):** `results/csv/r2_*.csv`
+- **R2 visualizations (`8`):** `results/figures/r2_*.png`
+- **Technical & team handoff documentation:** [docs/r2_documentation.md](docs/r2_documentation.md)
+- **Verified R2 execution results:** [docs/r2_results.md](docs/r2_results.md)
+- **R2 individual discussion & live-demo guide:** [docs/r2_discussion.md](docs/r2_discussion.md)

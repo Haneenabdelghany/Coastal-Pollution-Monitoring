@@ -1,0 +1,101 @@
+"""Coastal Pollution Monitoring — R2 Shared Optimization & MOGWO Package.
+
+Team S2-03 | Seed 2611 | Course: Swarm Intelligence
+- R1: Haneen Magdy Ata El-Ghany (231000549) — Foundation & MOPSO
+- R2: Khaled Tahawy Mohamed Metwally (231003483) — MOGWO & Shared Optimization
+- R3: Ziyad Yasser Atef Azzaz (231002972) — Experiments & Decision Analysis
+"""
+
+from .archive import Candidate, CandidateBatch, DEFAULT_ARCHIVE_CAPACITY, ExternalArchive
+from .constraints import (
+    ConstraintReport,
+    DEFAULT_DIMENSIONS,
+    DEFAULT_FEASIBILITY_TOL,
+    DEFAULT_FORBIDDEN_ZONES,
+    DEFAULT_MIN_CLEARANCE,
+    DEFAULT_MIN_SEPARATION,
+    DEFAULT_NUM_STATIONS,
+    clip_positions,
+    compute_boundary_violation,
+    compute_exclusion_violation,
+    compute_separation_violation,
+    constraint_status,
+    evaluate_constraints,
+    is_feasible,
+    reshape_stations,
+    total_violation,
+)
+from .mogwo import WolfStepDiagnostics, compute_a_parameter, mogwo_wolf_update, run_mogwo
+from .pareto import (
+    NUM_OBJECTIVES,
+    crowding_distance,
+    feasibility_dominates,
+    feasibility_first_compare,
+    non_dominated_mask,
+    pareto_dominates,
+    should_replace_personal_best,
+)
+from .shared_interfaces import (
+    CoastalInstance,
+    DEFAULT_CONFIG,
+    EvaluationLedger,
+    OptimizationConfig,
+    OptimizationRunResult,
+    evaluate_objectives,
+    generate_coastal_instance,
+    generate_initial_population,
+    instance_digest,
+    load_coastal_instance,
+    make_stream_rng,
+    run_mopso_shared,
+    run_random_search_shared,
+    validate_instance,
+)
+
+__all__ = [
+    "Candidate",
+    "CandidateBatch",
+    "CoastalInstance",
+    "ConstraintReport",
+    "DEFAULT_ARCHIVE_CAPACITY",
+    "DEFAULT_CONFIG",
+    "DEFAULT_DIMENSIONS",
+    "DEFAULT_FEASIBILITY_TOL",
+    "DEFAULT_FORBIDDEN_ZONES",
+    "DEFAULT_MIN_CLEARANCE",
+    "DEFAULT_MIN_SEPARATION",
+    "DEFAULT_NUM_STATIONS",
+    "EvaluationLedger",
+    "ExternalArchive",
+    "NUM_OBJECTIVES",
+    "OptimizationConfig",
+    "OptimizationRunResult",
+    "WolfStepDiagnostics",
+    "clip_positions",
+    "compute_a_parameter",
+    "compute_boundary_violation",
+    "compute_exclusion_violation",
+    "compute_separation_violation",
+    "constraint_status",
+    "crowding_distance",
+    "evaluate_constraints",
+    "evaluate_objectives",
+    "feasibility_dominates",
+    "feasibility_first_compare",
+    "generate_coastal_instance",
+    "generate_initial_population",
+    "instance_digest",
+    "is_feasible",
+    "load_coastal_instance",
+    "make_stream_rng",
+    "mogwo_wolf_update",
+    "non_dominated_mask",
+    "pareto_dominates",
+    "reshape_stations",
+    "run_mogwo",
+    "run_mopso_shared",
+    "run_random_search_shared",
+    "should_replace_personal_best",
+    "total_violation",
+    "validate_instance",
+]
