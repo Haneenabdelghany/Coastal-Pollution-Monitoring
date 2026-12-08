@@ -1,180 +1,143 @@
-"""Unit tests for R2 Pareto utilities, crowding distance, archive pruning, duplicates, and fallback."""
+"""R2 dominance, crowding distance and shared archive tests."""
 
 from __future__ import annotations
 
-from pathlib import Path
-import sys
 import unittest
+
 import numpy as np
 
-SRC_DIR = Path(__file__).resolve().parents[1] / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
-
-from coastal_monitoring.archive import ExternalArchive
-from coastal_monitoring.pareto import (
-    crowding_distance,
-    feasibility_dominates,
-    feasibility_first_compare,
-    non_dominated_mask,
-    pareto_dominates,
-    should_replace_personal_best,
+import tests  # noqa: F401  (puts src/ on the path)
+from coastal_monitoring import (
+    ExternalArchive, constraint_status, crowding_distance, dominates,
+    feasibility_first_compare, load_r1_foundation, non_dominated_mask, should_replace_memory,
 )
 
-
-FEASIBLE_POS = np.array(
-    [
-        [0.15, 0.18],
-        [0.45, 0.15],
-        [0.85, 0.12],
-        [0.13, 0.88],
-        [0.53, 0.81],
-        [0.91, 0.84],
-    ],
-    dtype=float,
-).ravel()
+EXAMPLE = np.array([[0.15, 0.18], [0.45, 0.15], [0.85, 0.12],
+                    [0.13, 0.88], [0.53, 0.81], [0.91, 0.84]]).ravel()
 
 
-class TestR2ParetoAndArchive(unittest.TestCase):
-    def test_pareto_dominance_and_mask(self) -> None:
-        self.assertTrue(pareto_dominates([0.2, 0.3, 0.4], [0.2, 0.35, 0.4]))
-        self.assertFalse(pareto_dominates([0.2, 0.3, 0.4], [0.2, 0.3, 0.4]))
-        self.assertFalse(pareto_dominates([0.1, 0.5, 0.4], [0.2, 0.3, 0.4]))
+def feasible_layouts(count: int, seed: int = 3) -> np.ndarray:
+    """Distinct, genuinely feasible placements (station 1 moved inside a safe box)."""
+    rng = np.random.default_rng(seed)
+    layouts = np.repeat(EXAMPLE[None], count, axis=0)
+    layouts[:, 0] = 0.15 + rng.uniform(-0.02, 0.02, count)
+    layouts[:, 1] = 0.30 + rng.uniform(-0.02, 0.02, count)
+    assert constraint_status(layouts)[1].all()
+    return layouts
 
-        mat = np.array(
-            [
-                [0.2, 0.5, 0.3],
-                [0.5, 0.2, 0.3],
-                [0.4, 0.6, 0.4],  # dominated by row 0
-                [0.5, 0.2, 0.5],  # dominated by row 1
-            ]
-        )
-        mask = non_dominated_mask(mat)
-        np.testing.assert_array_equal(mask, np.array([True, True, False, False]))
 
-    def test_feasibility_first_comparison_and_tie_breaking(self) -> None:
-        # Feasible beats infeasible even if infeasible has lower raw objectives
-        self.assertTrue(feasibility_dominates([0.9, 0.9, 0.9], 0.0, [0.1, 0.1, 0.1], 0.02))
-        self.assertEqual(
-            feasibility_first_compare([0.9, 0.9, 0.9], 0.0, [0.1, 0.1, 0.1], 0.02), 1
-        )
+class TestDominance(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.r1 = load_r1_foundation()
 
-        # Two infeasible -> smaller violation wins
-        self.assertTrue(feasibility_dominates([0.9, 0.9, 0.9], 0.01, [0.1, 0.1, 0.1], 0.05))
-        self.assertEqual(
-            feasibility_first_compare([0.9, 0.9, 0.9], 0.05, [0.1, 0.1, 0.1], 0.01), -1
-        )
+    def test_dominance(self) -> None:
+        self.assertTrue(dominates([0.1, 0.2, 0.3], [0.1, 0.3, 0.4]))
+        self.assertFalse(dominates([0.1, 0.2, 0.3], [0.1, 0.2, 0.3]))
+        self.assertFalse(dominates([0.1, 0.5, 0.3], [0.2, 0.4, 0.3]))
 
-        # Mutually non-dominated feasible -> tie (0), random tie-break ~50%
-        self.assertEqual(
-            feasibility_first_compare([0.2, 0.6, 0.3], 0.0, [0.6, 0.2, 0.3], 0.0), 0
-        )
-        rng = np.random.default_rng(123)
-        wins = sum(
-            should_replace_personal_best([0.2, 0.6, 0.3], 0.0, [0.6, 0.2, 0.3], 0.0, rng)
-            for _ in range(400)
-        )
-        self.assertGreater(wins, 150)
-        self.assertLess(wins, 250)
+    def test_feasibility_first_matches_r1_prefer_candidate(self) -> None:
+        rng = np.random.default_rng(4)
+        for _ in range(2000):
+            fa, fb = rng.uniform(size=3), rng.uniform(size=3)
+            va, vb = rng.choice([0.0, 0.0, 0.01, 0.02]), rng.choice([0.0, 0.01, 0.03])
+            mine = feasibility_first_compare(fa, va, fb, vb)
+            self.assertEqual(mine > 0, self.r1.prefer_candidate(fa, va, fb, vb))
+            self.assertEqual(mine < 0, self.r1.prefer_candidate(fb, vb, fa, va))
 
-    def test_crowding_distance_extremes_and_zero_range_objective(self) -> None:
-        # Constant objective 1 (all 1.0) skipped; extremes get +inf; interior point gets 1.0 + 0 + 1.0 = 2.0
-        pts = np.array([[0.0, 1.0, 2.0], [0.5, 1.0, 1.0], [1.0, 1.0, 0.0]])
-        cd = crowding_distance(pts)
-        self.assertTrue(np.isinf(cd[0]) and np.isinf(cd[2]))
-        self.assertAlmostEqual(float(cd[1]), 2.0, places=12)
+    def test_memory_tie_is_seeded_coin(self) -> None:
+        draws = [should_replace_memory([0.2, 0.5, 0.3], 0, [0.5, 0.2, 0.3], 0,
+                                       np.random.default_rng(s)) for s in range(40)]
+        self.assertTrue(any(draws) and not all(draws))
 
-        # All-equal matrix -> all zero-range skipped -> zeros
+    def test_crowding_matches_r1_and_handles_zero_range(self) -> None:
+        values = np.random.default_rng(5).uniform(size=(50, 3))
+        np.testing.assert_array_equal(crowding_distance(values), self.r1.sparsity_scores(values))
         np.testing.assert_array_equal(crowding_distance(np.ones((4, 3))), np.zeros(4))
+        cd = crowding_distance(np.array([[0, 0.5, 2], [0.5, 0.5, 1], [1, 0.5, 0]], float))
+        self.assertTrue(np.isinf(cd[[0, 2]]).all() and np.isclose(cd[1], 2.0))
 
-    def test_archive_duplicate_removal_and_infeasible_rejection(self) -> None:
-        arch = ExternalArchive(capacity=100, rng=42)
-        infeasible_pos = np.tile([0.5, 0.5], 6)
+    def test_non_dominated_mask(self) -> None:
+        np.testing.assert_array_equal(
+            non_dominated_mask(np.array([[0, 1, 0], [1, 0, 0], [1, 1, 0]], float)),
+            [True, True, False])
 
-        # Infeasible candidates never enter archive
-        admitted = arch.update(
-            positions=np.vstack([infeasible_pos, infeasible_pos]),
-            objectives=np.array([[0.05, 0.05, 0.05], [0.04, 0.04, 0.04]]),
-            violations=np.array([1.2, 0.8]),
-        )
-        self.assertEqual(admitted, 0)
-        self.assertEqual(len(arch), 0)
-        self.assertEqual(arch.infeasible_rejected, 2)
 
-        # Duplicate objective vectors rejected cleanly
-        dup_positions = np.repeat(FEASIBLE_POS[None, :], 4, axis=0)
-        dup_objectives = np.repeat([[0.4, 0.2, 0.3]], 4, axis=0)
-        arch.update(dup_positions, dup_objectives, np.zeros(4))
-        self.assertEqual(len(arch), 1)
-        self.assertEqual(arch.duplicates_rejected, 3)
-        arch.validate()
+class TestArchive(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.r1 = load_r1_foundation()
 
-    def test_archive_pruning_preserves_extremes_and_enforces_capacity_100(self) -> None:
-        arch = ExternalArchive(capacity=100, rng=77)
-        t = np.linspace(0.0, 1.0, 135)
-        # Strictly non-dominated trade-off curve across all 3 objectives
-        objs = np.column_stack((t, 1.0 - t, (t - 0.5) ** 2))
-        # Ensure strict mutual non-dominance by filtering
-        nd_objs = objs[non_dominated_mask(objs)]
-        self.assertGreater(len(nd_objs), 100)
+    def make(self, layouts: np.ndarray, seed: int = 0) -> ExternalArchive:
+        archive = ExternalArchive(100, np.random.default_rng(seed))
+        values = self.r1.objective_values(layouts)
+        archive.admit(layouts, values, constraint_status(layouts)[1])
+        return archive
 
-        positions = np.repeat(FEASIBLE_POS[None, :], len(nd_objs), axis=0)
-        arch.update(positions, nd_objs, np.zeros(len(nd_objs)))
+    def test_duplicates_and_infeasible_rejected(self) -> None:
+        collocated = np.tile([0.5, 0.5], 6)[None]
+        layouts = np.vstack([np.repeat(EXAMPLE[None], 4, axis=0), collocated])
+        archive = self.make(layouts)
+        self.assertEqual(len(archive), 1)
+        self.assertEqual(archive.rejected_dominated_or_duplicate, 3)
+        self.assertEqual(archive.rejected_infeasible, 1)
+        archive.validate(self.r1.objective_values)
+        self.r1.check_front(archive)
 
-        self.assertEqual(len(arch), 100)
-        self.assertEqual(arch.pruned_count, len(nd_objs) - 100)
-        arch.validate()
+    def test_admit_refuses_wrong_feasibility_flags(self) -> None:
+        archive = ExternalArchive(100, np.random.default_rng(0))
+        collocated = np.tile([0.5, 0.5], 6)[None]
+        with self.assertRaises(ValueError):
+            archive.admit(collocated, self.r1.objective_values(collocated), np.array([True]))
 
-        # Verify global minima and maxima of all non-constant objectives were preserved
-        for m in range(3):
-            self.assertAlmostEqual(
-                float(arch.objectives[:, m].min()), float(nd_objs[:, m].min()), places=12
-            )
-            self.assertAlmostEqual(
-                float(arch.objectives[:, m].max()), float(nd_objs[:, m].max()), places=12
-            )
+    def test_pruning_to_capacity_keeps_extremes_and_matches_r1(self) -> None:
+        values = np.column_stack((np.linspace(0, 1, 115), np.linspace(1, 0, 115), np.zeros(115)))
+        positions = np.repeat(EXAMPLE[None], 115, axis=0)
+        ours = ExternalArchive(100, np.random.default_rng(33))
+        ours.update(positions, values, np.zeros(115))
+        theirs = self.r1.ParticleFront(100, np.random.default_rng(33))
+        theirs.admit(positions, values, np.ones(115, dtype=bool))
+        self.assertEqual(len(ours), 100)
+        self.assertEqual(ours.pruned, 15)
+        np.testing.assert_array_equal(ours.values, theirs.values)
+        self.assertTrue((ours.values[:, 0] == 0).any() and (ours.values[:, 0] == 1).any())
 
-    def test_leader_fallback_and_small_archive_tournaments(self) -> None:
-        arch = ExternalArchive(capacity=100, rng=99)
-        bad_pos = np.tile([0.5, 0.5], 6)
-        less_bad_pos = FEASIBLE_EXAMPLE_NEAR = FEASIBLE_POS.copy()
-        FEASIBLE_EXAMPLE_NEAR[2:4] = FEASIBLE_EXAMPLE_NEAR[0:2] + np.array([0.05, 0.0])  # violation 0.03
+    def test_validate_detects_mismatched_objectives(self) -> None:
+        archive = self.make(feasible_layouts(5))
+        archive.values = archive.values + 0.01  # corrupt the pairing
+        with self.assertRaises(AssertionError):
+            archive.validate(self.r1.objective_values)
 
-        pop = np.vstack([bad_pos, FEASIBLE_EXAMPLE_NEAR])
-        viols = np.array([1.20, 0.03])
+    def test_empty_archive_fallback_is_least_violation(self) -> None:
+        archive = ExternalArchive(100, np.random.default_rng(1))
+        population = np.vstack([np.tile([0.5, 0.5], 6), EXAMPLE])
+        violation = np.array([1.2, 0.025])
+        np.testing.assert_array_equal(archive.guide(population, violation), EXAMPLE)
+        leaders = archive.select_leaders(population, violation, 3)
+        np.testing.assert_array_equal(leaders, np.repeat(EXAMPLE[None], 3, axis=0))
 
-        # 1. Empty archive (size 0): returns least-violation candidate
-        leader_1 = arch.select_leader(population=pop, violations=viols)
-        np.testing.assert_array_equal(leader_1, FEASIBLE_EXAMPLE_NEAR)
-        leaders_3 = arch.select_leaders(3, population=pop, violations=viols, distinct=True)
-        self.assertEqual(leaders_3.shape, (3, 12))
-        for row in leaders_3:
-            np.testing.assert_array_equal(row, FEASIBLE_EXAMPLE_NEAR)
+    def test_leaders_distinct_when_possible_and_safe_when_small(self) -> None:
+        archive = ExternalArchive(100, np.random.default_rng(2))
+        layouts = feasible_layouts(6)
+        values = np.column_stack((np.linspace(0, 1, 6), np.linspace(1, 0, 6), np.zeros(6)))
+        archive.update(layouts, values, np.zeros(6))
+        for _ in range(200):
+            self.assertEqual(len(np.unique(archive.select_leaders(layouts, np.zeros(6)), axis=0)), 3)
+        small = ExternalArchive(100, np.random.default_rng(2))
+        small.update(layouts[:2], values[:2], np.zeros(2))
+        self.assertEqual(small.select_leaders(layouts, np.zeros(6)).shape, (3, 12))
 
-        # 2. Single-point archive (size 1): safely returns that sole point
-        arch.update(FEASIBLE_POS, np.array([0.4, 0.2, 0.25]), np.array([0.0]))
-        self.assertEqual(len(arch), 1)
-        np.testing.assert_array_equal(arch.select_leader(), FEASIBLE_POS)
-        leaders_single = arch.select_leaders(3, distinct=True)
-        self.assertEqual(leaders_single.shape, (3, 12))
-        for row in leaders_single:
-            np.testing.assert_array_equal(row, FEASIBLE_POS)
-
-        # 3. Two-point archive (size 2 < 3): MOGWO uses replacement safely
-        pos_2 = FEASIBLE_POS.copy()
-        pos_2[0] += 0.01
-        arch.update(pos_2, np.array([0.35, 0.25, 0.25]), np.array([0.0]))
-        self.assertEqual(len(arch), 2)
-        leaders_two = arch.select_leaders(3, distinct=True)
-        self.assertEqual(leaders_two.shape, (3, 12))
-
-        # 4. Three-or-more archive (size >= 3): MOGWO selects 3 distinct leaders
-        pos_3 = FEASIBLE_POS.copy()
-        pos_3[0] += 0.02
-        arch.update(pos_3, np.array([0.30, 0.30, 0.25]), np.array([0.0]))
-        self.assertEqual(len(arch), 3)
-        leaders_three = arch.select_leaders(3, distinct=True)
-        self.assertEqual(len(np.unique(leaders_three, axis=0)), 3)
+    def test_guide_draws_like_r1_particle_front(self) -> None:
+        layouts = feasible_layouts(20)
+        values = self.r1.objective_values(layouts)
+        for size in (1, 2, 7):
+            ours = ExternalArchive(100, np.random.default_rng(9))
+            theirs = self.r1.ParticleFront(100, np.random.default_rng(9))
+            ours.update(layouts[:size], values[:size], np.zeros(size))
+            theirs.admit(layouts[:size], values[:size], np.ones(size, dtype=bool))
+            for _ in range(50):
+                np.testing.assert_array_equal(ours.guide(layouts, np.zeros(20)),
+                                              theirs.guide(layouts, np.zeros(20)))
 
 
 if __name__ == "__main__":

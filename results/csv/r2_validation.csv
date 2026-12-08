@@ -1,10 +1,11 @@
-check_id,check,status
-1,Loaded data/r1_instance.npz and verified exact SHA-256 parity with seed-2611 generator,passed
-2,"Verified map bounds, clipping, exact 0.08 separation, 0.09 exclusion clearance, and 1e-9 tolerance",passed
-3,"Verified Pareto dominance, crowding distance, duplicate removal, capacity-100 pruning, and leader fallback",passed
-4,Deterministic 300-evaluation MOGWO smoke test and archive invariants passed,passed
-5,"Executed official 3,000-evaluation Seed-0 MOGWO run and verified archive reconstruction",passed
-6,"Completed 5-seed MOGWO reproducibility study (Seeds 0–4, 3,000 evaluations each)",passed
-7,Verified bitwise R1 MOPSO archive parity (max diff < 1e-12) and 3-method shared interface integration,passed
-8,Executed R2 live leader-selection and constraint-modification demos without mutating stored state,passed
-9,"Verified all 8 R2 figures, 10 R2 CSVs, untouched seed-2611 dataset, and preserved global RNG state",passed
+check,status
+R1 definitions and saved seed-2611 instance loaded; instance equals R1 generator output,passed
+Shared evaluation ledger returns exactly R1 objective_values,passed
+"R2 violation equals R1 constraint_status bit for bit; 0.08, 0.09, 1e-9 and map edges hold",passed
+"Dominance, crowding and archive pruning equal R1 local rules; duplicates, infeasible and empty fallback handled",passed
+"Deterministic 300-evaluation MOGWO, linear a schedule and infeasible-budget accounting",passed
+"Seed-0 MOGWO: 30 initial wolves plus 99 updates, archive passes R1 check_front and R2 validation",passed
+R1's own MOPSO on R2's archive and constraints is identical to R1's run; Random Search interface contract holds,passed
+Live leader and constraint modifications leave the stored MOGWO run unchanged,passed
+MOGWO seeds 0-4 use separate budgets and archives and leave the seed-0 run unchanged,passed
+"R1 files, R1 data fingerprint and global random state unchanged; all R2 figures decode",passed

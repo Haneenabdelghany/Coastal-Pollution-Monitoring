@@ -1,2 +1,2 @@
-method,seed,data_seed,evaluations,feasible_evaluations,feasible_fraction,archive_size,seconds,f1_min,f2_min,f3_min
-MOGWO,0,2611,3000,1178,0.39266666666666666,53,0.3050361000000521,0.42486555586734653,0.10807298174104485,0.1016326009766639
+seed,evaluations,feasible_evaluations,archive_size,seconds
+0,3000,1385,75,0.24961790000088513

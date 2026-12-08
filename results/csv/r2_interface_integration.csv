@@ -1,10 +1,5 @@
-seed,method,budget_used,feasible_evaluations,infeasible_evaluations,archive_size,max_init_diff_from_canonical,archive_valid
-0,MOGWO,300,127,173,13,0.0,True
-0,MOPSO (shared R2),300,109,191,23,0.0,True
-0,Random Search (shared R2),300,159,141,10,0.0,True
-1,MOGWO,300,139,161,20,0.0,True
-1,MOPSO (shared R2),300,112,188,17,0.0,True
-1,Random Search (shared R2),300,162,138,20,0.0,True
-2,MOGWO,300,130,170,31,0.0,True
-2,MOPSO (shared R2),300,134,166,24,0.0,True
-2,Random Search (shared R2),300,172,128,18,0.0,True
+check,evaluations,feasible,archive_size,identical_to_r1
+"R1 MOPSO on R2 archive vs R1 MOPSO (seed 0, 3,000)",3000,1063,56,True
+"Uniform-sampling interface probe (seed 0, 300)",300,159,10,
+"Uniform-sampling interface probe (seed 1, 300)",300,162,20,
+"Uniform-sampling interface probe (seed 2, 300)",300,172,18,

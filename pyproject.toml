@@ -1,0 +1,6 @@
+# Tooling configuration only: lets editors/type checkers find the R2 package in src/.
+[tool.pyrefly]
+search-path = ["src", "."]
+
+[tool.pyright]
+extraPaths = ["src", "."]

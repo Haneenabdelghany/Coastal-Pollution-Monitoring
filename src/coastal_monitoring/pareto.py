@@ -1,193 +1,85 @@
-"""Pareto dominance, feasibility-first comparison, and crowding distance utilities.
+"""R2 feasibility-first Pareto dominance and crowding distance.
 
-Role R2 — Khaled Tahawy Mohamed Metwally (Student ID: 231003483) | Team S2-03
+Role R2 - Khaled Tahawy Mohamed Metwally (231003483) | Team S2-03
 
-Implements Section 7.1 and Section 7.3 of the official project specification:
-- Three-objective minimization Pareto dominance (no weighted sums or lexicographic collapse).
-- Deb-style feasibility-first candidate comparison:
-  1. Feasible (V <= 1e-9) strictly beats infeasible (V > 1e-9).
-  2. Among two infeasible candidates, strictly smaller total violation V wins.
-  3. Among two feasible candidates, Pareto dominance determines superiority.
-  4. Mutually non-dominated feasible candidates (or equal-violation infeasible ones)
-     are incomparable and resolved via seeded uniform random tie-breaking where a
-     single personal-best memory must be chosen.
-- Normalized crowding distance with boundary-extreme preservation (+inf) and safe
-  handling of zero-range objectives.
+All three objectives are minimized; no weighted sum is formed.
+
+Feasibility-first comparison of candidates A and B:
+1. a feasible candidate (V <= 1e-9) beats an infeasible one;
+2. between two infeasible candidates the smaller V wins;
+3. between two feasible candidates Pareto dominance decides;
+4. otherwise the two are incomparable (a personal-best update then flips a seeded coin).
 """
 
 from __future__ import annotations
 
 import numpy as np
+from numpy.typing import ArrayLike
 
-from .constraints import DEFAULT_FEASIBILITY_TOL
-
-NUM_OBJECTIVES: int = 3
-
-
-def validate_objective_vector(vec: np.ndarray, num_objectives: int = NUM_OBJECTIVES) -> np.ndarray:
-    """Validate a single finite 1-D objective vector of length ``num_objectives``."""
-    arr = np.asarray(vec, dtype=float)
-    if arr.shape != (num_objectives,):
-        raise ValueError(
-            f"Expected objective vector of shape ({num_objectives},), got {arr.shape}."
-        )
-    if not np.isfinite(arr).all():
-        raise ValueError("Objective values must be finite.")
-    return arr
+from .constraints import FEASIBILITY_TOL
 
 
-def validate_objective_matrix(
-    objectives: np.ndarray,
-    num_objectives: int = NUM_OBJECTIVES,
-) -> np.ndarray:
-    """Validate a 2-D matrix of finite objective vectors of shape ``(n, num_objectives)``."""
-    arr = np.asarray(objectives, dtype=float)
-    if arr.ndim != 2 or arr.shape[1] != num_objectives:
-        raise ValueError(
-            f"Expected objective matrix of shape (n, {num_objectives}), got {arr.shape}."
-        )
-    if not np.isfinite(arr).all():
-        raise ValueError("Objective matrix must contain only finite values.")
-    return arr
-
-
-def pareto_dominates(
-    obj_a: np.ndarray,
-    obj_b: np.ndarray,
-    num_objectives: int = NUM_OBJECTIVES,
-) -> bool:
-    """Return True iff ``obj_a`` Pareto-dominates ``obj_b`` under minimization.
-
-    Candidate A dominates candidate B when A is no worse than B in all objectives
-    (A_m <= B_m for every m) and strictly better in at least one objective (A_m < B_m).
-    """
-    a = validate_objective_vector(obj_a, num_objectives=num_objectives)
-    b = validate_objective_vector(obj_b, num_objectives=num_objectives)
-    return bool(np.all(a <= b) and np.any(a < b))
-
-
-def non_dominated_mask(
-    objectives: np.ndarray,
-    num_objectives: int = NUM_OBJECTIVES,
-) -> np.ndarray:
-    """Return a boolean mask marking non-dominated rows in an ``(n, 3)`` matrix."""
-    mat = validate_objective_matrix(objectives, num_objectives=num_objectives)
-    n = len(mat)
-    if n == 0:
-        return np.empty(0, dtype=bool)
-    no_worse = np.all(mat[:, None, :] <= mat[None, :, :], axis=2)
-    strictly_better = np.any(mat[:, None, :] < mat[None, :, :], axis=2)
-    dominated_by_any = np.any(no_worse & strictly_better, axis=0)
-    return ~dominated_by_any
-
-
-def feasibility_dominates(
-    obj_a: np.ndarray,
-    viol_a: float,
-    obj_b: np.ndarray,
-    viol_b: float,
-    feasibility_tol: float = DEFAULT_FEASIBILITY_TOL,
-    feasible_a: bool | None = None,
-    feasible_b: bool | None = None,
-    num_objectives: int = NUM_OBJECTIVES,
-) -> bool:
-    """Return True iff candidate A strictly outranks candidate B under feasibility-first rules."""
-    if not np.isfinite(viol_a) or not np.isfinite(viol_b):
-        raise ValueError("Constraint violations must be finite scalars.")
-    ok_a = (viol_a <= feasibility_tol) if feasible_a is None else bool(feasible_a)
-    ok_b = (viol_b <= feasibility_tol) if feasible_b is None else bool(feasible_b)
-    if ok_a != ok_b:
-        return ok_a
-    if not ok_a:
-        return bool(viol_a < viol_b)
-    return pareto_dominates(obj_a, obj_b, num_objectives=num_objectives)
+def dominates(a: ArrayLike, b: ArrayLike) -> bool:
+    """True iff ``a`` is no worse than ``b`` in every objective and better in at least one."""
+    left = np.asarray(a, dtype=float)
+    right = np.asarray(b, dtype=float)
+    return bool(np.all(left <= right) and np.any(left < right))
 
 
 def feasibility_first_compare(
-    obj_a: np.ndarray,
-    viol_a: float,
-    obj_b: np.ndarray,
-    viol_b: float,
-    feasibility_tol: float = DEFAULT_FEASIBILITY_TOL,
-    feasible_a: bool | None = None,
-    feasible_b: bool | None = None,
-    num_objectives: int = NUM_OBJECTIVES,
+    f_a: ArrayLike, v_a: float, f_b: ArrayLike, v_b: float, tol: float = FEASIBILITY_TOL
 ) -> int:
-    """Three-way feasibility-first comparison (+1: A wins, -1: B wins, 0: incomparable/tie)."""
-    if feasibility_dominates(
-        obj_a, viol_a, obj_b, viol_b,
-        feasibility_tol=feasibility_tol,
-        feasible_a=feasible_a,
-        feasible_b=feasible_b,
-        num_objectives=num_objectives,
-    ):
+    """+1 if A wins, -1 if B wins, 0 if they are incomparable."""
+    ok_a, ok_b = v_a <= tol, v_b <= tol
+    if ok_a != ok_b:
+        return 1 if ok_a else -1
+    if not ok_a:
+        return int(np.sign(v_b - v_a))
+    if dominates(f_a, f_b):
         return 1
-    if feasibility_dominates(
-        obj_b, viol_b, obj_a, viol_a,
-        feasibility_tol=feasibility_tol,
-        feasible_a=feasible_b,
-        feasible_b=feasible_a,
-        num_objectives=num_objectives,
-    ):
+    if dominates(f_b, f_a):
         return -1
     return 0
 
 
-def should_replace_personal_best(
-    new_obj: np.ndarray,
-    new_viol: float,
-    old_obj: np.ndarray,
-    old_viol: float,
-    rng: np.random.Generator,
-    feasibility_tol: float = DEFAULT_FEASIBILITY_TOL,
-    new_feasible: bool | None = None,
-    old_feasible: bool | None = None,
+def should_replace_memory(
+    f_new: ArrayLike, v_new: float, f_old: ArrayLike, v_old: float,
+    rng: np.random.Generator, tol: float = FEASIBILITY_TOL,
 ) -> bool:
-    """Decide whether a new particle state replaces its personal best (pbest)."""
-    cmp = feasibility_first_compare(
-        new_obj,
-        new_viol,
-        old_obj,
-        old_viol,
-        feasibility_tol=feasibility_tol,
-        feasible_a=new_feasible,
-        feasible_b=old_feasible,
-    )
-    if cmp > 0:
-        return True
-    if cmp < 0:
-        return False
-    return bool(rng.integers(0, 2) == 1)
+    """Personal-best rule: replace on a win, keep on a loss, seeded coin flip on a tie."""
+    result = feasibility_first_compare(f_new, v_new, f_old, v_old, tol)
+    if result != 0:
+        return result > 0
+    return bool(rng.integers(2) == 1)
 
 
-def crowding_distance(
-    objectives: np.ndarray,
-    num_objectives: int = NUM_OBJECTIVES,
-) -> np.ndarray:
-    """Compute normalized crowding distances across all objectives (Section 7.3).
+def non_dominated_mask(objectives: ArrayLike) -> np.ndarray:
+    """Boolean mask of rows of an ``(n, k)`` matrix that no other row dominates."""
+    values = np.asarray(objectives, dtype=float)
+    if values.ndim != 2:
+        raise ValueError("Expected a 2-D objective matrix.")
+    if len(values) == 0:
+        return np.zeros(0, dtype=bool)
+    no_worse = np.all(values[:, None, :] <= values[None, :, :], axis=2)
+    better = np.any(values[:, None, :] < values[None, :, :], axis=2)
+    return ~np.any(no_worse & better, axis=0)
 
-    For each objective m:
-    1. Sort archive points by objective m using a deterministic stable sort.
-    2. Compute range ``span = f_m(max) - f_m(min)``.
-    3. If ``span == 0``, skip objective m.
-    4. Mark minimum and maximum boundary points with ``+np.inf``.
-    5. For interior points ``k = 1 .. n-2``, add ``(f_m[k+1] - f_m[k-1]) / span``.
+
+def crowding_distance(objectives: ArrayLike) -> np.ndarray:
+    """Range-normalized crowding distance.
+
+    For every objective with a non-zero range, the minimum and maximum members get
+    +inf and every interior member adds ``(f[k+1] - f[k-1]) / range``. Objectives
+    with zero range are skipped (no division by zero).
     """
-    mat = validate_objective_matrix(objectives, num_objectives=num_objectives)
-    n = len(mat)
-    distances = np.zeros(n, dtype=float)
-    if n == 0:
+    values = np.asarray(objectives, dtype=float)
+    distances = np.zeros(len(values))
+    if len(values) == 0:
         return distances
-
-    for m in range(num_objectives):
-        col = mat[:, m]
-        order = np.argsort(col, kind="stable")
-        span = col[order[-1]] - col[order[0]]
-        if span <= 0.0:
-            continue
-        distances[order[0]] = np.inf
-        distances[order[-1]] = np.inf
-        if n > 2:
-            distances[order[1:-1]] += (col[order[2:]] - col[order[:-2]]) / span
-
+    for column in values.T:
+        order = np.argsort(column, kind="stable")
+        spread = column[order[-1]] - column[order[0]]
+        if spread > 0:
+            distances[order[[0, -1]]] = np.inf
+            distances[order[1:-1]] += (column[order[2:]] - column[order[:-2]]) / spread
     return distances

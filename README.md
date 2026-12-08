@@ -117,28 +117,31 @@ algorithm and experiment responsibilities.
 
 **R2: Khaled Tahawy Mohamed Metwally, student ID 231003483 | Team S2-03 | Dataset seed 2611**
 
-Role R2 builds directly on the unmodified R1 seed-2611 foundation (`data/r1_instance.npz`) without altering any `r1_*` source, dataset, table, figure, or document. It implements:
+R2 continues the R1 flow and does not change any R1 file. The data (`data/r1_instance.npz`), the three
+objective functions and MOPSO are R1's and are used unchanged: `src/coastal_monitoring/r1_bridge.py` reads
+R1's definitions from `Coastal_Pollution_Monitoring_R1.ipynb` without running R1's cells. R2 adds:
 
-- **Multi-Objective Grey Wolf Optimizer (`src/coastal_monitoring/mogwo.py`):** 30 wolves in `[0, 1]^12`, 3 archive leaders (`alpha`, `beta`, `delta`) selected per wolf via crowding-distance tournaments, linear encircling parameter `a` decreasing from `2.0` to `0.0` across `99` updates (`30 + 99 × 30 = 3,000` evaluations per run).
-- **Feasibility checks & constraint violation (`src/coastal_monitoring/constraints.py`):** Map-boundary clipping to `[0, 1]`, pairwise station separation (`>= 0.08`), forbidden-zone clearance (`>= 0.09`), and exact feasibility threshold (`V <= 1e-9`).
-- **Feasibility-first Pareto dominance & crowding distance (`src/coastal_monitoring/pareto.py`):** Deb-style feasibility-first ordering, 3-objective minimization Pareto dominance, seeded tie-breaking, and range-normalized crowding distance with zero-range handling and boundary-extreme (`+inf`) preservation.
-- **Shared external Pareto archive (`src/coastal_monitoring/archive.py`):** Capacity-100 feasible non-dominated archive with exact duplicate removal, sequential smallest-crowding pruning, and verified small/empty-archive least-violation leader fallback.
-- **Shared interface integration (`src/coastal_monitoring/shared_interfaces.py`):** Unified `EvaluationLedger` and archive interface integrated and verified against both **MOPSO** (R1 bitwise archive parity check: `max |diff| < 1e-16`) and **Uniform Random Search** (R3 baseline interface smoke test).
+- `constraints.py`: feasibility checks and total violation (equal to R1's `constraint_status` bit for bit);
+- `pareto.py`: feasibility-first Pareto dominance and crowding distance;
+- `archive.py`: shared feasible Pareto archive (capacity 100) with pruning, duplicate removal and
+  least-violation leader fallback;
+- `shared_interfaces.py`: shared `EvaluationLedger` (R1 objectives, every candidate counted) and the hook that
+  runs R1's own MOPSO on R2's archive; the result is identical to R1's run;
+- `mogwo.py`: MOGWO with 30 wolves, 3 archive leaders, and `a` falling from 2 to 0 over 99 updates
+  (3,000 evaluations per run).
 
-## Execute R2 Tests & Notebook
+The Random Search baseline and the team experiments belong to R3 and are not part of R2.
 
-From the repository root using Python 3.11+:
+## Execute R2
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_R2.ipynb
+python -m unittest discover -s tests -t . -v
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_R2.ipynb
 ```
 
-## R2 Evidence & Documentation
+The notebook asserts that all R1 files have the same hash before and after it runs.
 
-- **Executable R2 notebook:** `Coastal_Pollution_Monitoring_R2.ipynb`
-- **R2 CSV tables (`10`):** `results/csv/r2_*.csv`
-- **R2 visualizations (`8`):** `results/figures/r2_*.png`
-- **Technical & team handoff documentation:** [docs/r2_documentation.md](docs/r2_documentation.md)
-- **Verified R2 execution results:** [docs/r2_results.md](docs/r2_results.md)
-- **R2 individual discussion & live-demo guide:** [docs/r2_discussion.md](docs/r2_discussion.md)
+- [R2 technical documentation](docs/r2_documentation.md)
+- [R2 executed results](docs/r2_results.md)
+- [R2 discussion preparation](docs/r2_discussion.md)
+- Evidence: `results/csv/r2_*.csv`, `results/figures/r2_*.png`

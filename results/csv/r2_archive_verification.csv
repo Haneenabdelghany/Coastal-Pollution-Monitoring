@@ -1,5 +1,4 @@
-scenario,input_candidates,archive_size_after,duplicates_rejected,pruned_count,extremes_preserved,detail
-K=0 empty archive fallback,2,0,0,0,True,Returned least-violation wolf (V=0.0250)
-K=1 single point + 4 exact duplicates,5,1,4,0,True,4 exact duplicates rejected; 3-leader request safely sampled with replacement
-K=2 two-point archive (< 3 MOGWO leaders),1,2,4,0,True,MOGWO 3-leader tournament sampled with replacement without error
-Capacity-100 pruning from 140 non-dominated points,140,100,0,40,True,Pruned 40 lowest-crowding interior points; all 3 objective minima & maxima preserved
+scenario,offered,archive_size,duplicates_or_dominated,infeasible,pruned
+4 copies of one feasible layout + 1 infeasible,5,1,3,1,0
+Empty archive: leader = least-violation member,0,0,0,0,0
+140 synthetic trade-off vectors -> capacity 100 (same as R1),140,100,0,0,40

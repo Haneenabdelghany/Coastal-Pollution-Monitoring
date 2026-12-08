@@ -1,101 +1,36 @@
-"""Coastal Pollution Monitoring — R2 Shared Optimization & MOGWO Package.
+"""Coastal Pollution Monitoring - R2 package (MOGWO & shared optimization).
 
-Team S2-03 | Seed 2611 | Course: Swarm Intelligence
-- R1: Haneen Magdy Ata El-Ghany (231000549) — Foundation & MOPSO
-- R2: Khaled Tahawy Mohamed Metwally (231003483) — MOGWO & Shared Optimization
-- R3: Ziyad Yasser Atef Azzaz (231002972) — Experiments & Decision Analysis
+Team S2-03 | dataset seed 2611
+R2: Khaled Tahawy Mohamed Metwally (231003483)
+
+Builds on R1 (Haneen Magdy Ata El-Ghany, 231000549): the dataset, the three
+objectives and MOPSO are R1's and are used through :mod:`.r1_bridge`, unchanged.
+R2 owns feasibility/violation, feasibility-first dominance, crowding distance,
+the shared capacity-100 archive, the shared evaluation ledger and MOGWO.
 """
 
-from .archive import Candidate, CandidateBatch, DEFAULT_ARCHIVE_CAPACITY, ExternalArchive
+from .archive import DEFAULT_CAPACITY, ExternalArchive
 from .constraints import (
-    ConstraintReport,
-    DEFAULT_DIMENSIONS,
-    DEFAULT_FEASIBILITY_TOL,
-    DEFAULT_FORBIDDEN_ZONES,
-    DEFAULT_MIN_CLEARANCE,
-    DEFAULT_MIN_SEPARATION,
-    DEFAULT_NUM_STATIONS,
-    clip_positions,
-    compute_boundary_violation,
-    compute_exclusion_violation,
-    compute_separation_violation,
-    constraint_status,
-    evaluate_constraints,
-    is_feasible,
-    reshape_stations,
-    total_violation,
+    FEASIBILITY_TOL, FORBIDDEN_CENTERS, MIN_CLEARANCE, MIN_SEPARATION,
+    ConstraintReport, clip_to_map, constraint_status, evaluate_constraints,
 )
-from .mogwo import WolfStepDiagnostics, compute_a_parameter, mogwo_wolf_update, run_mogwo
+from .mogwo import MOGWOResult, a_schedule, run_mogwo, wolf_update
 from .pareto import (
-    NUM_OBJECTIVES,
-    crowding_distance,
-    feasibility_dominates,
-    feasibility_first_compare,
-    non_dominated_mask,
-    pareto_dominates,
-    should_replace_personal_best,
+    crowding_distance, dominates, feasibility_first_compare, non_dominated_mask,
+    should_replace_memory,
 )
+from .r1_bridge import R1Foundation, load_r1_foundation, r1_objectives
 from .shared_interfaces import (
-    CoastalInstance,
-    DEFAULT_CONFIG,
-    EvaluationLedger,
-    OptimizationConfig,
-    OptimizationRunResult,
-    evaluate_objectives,
-    generate_coastal_instance,
-    generate_initial_population,
-    instance_digest,
-    load_coastal_instance,
-    make_stream_rng,
-    run_mopso_shared,
-    run_random_search_shared,
-    validate_instance,
+    ARCHIVE_CAPACITY, BUDGET, POPULATION, RUN_SEEDS, EvaluationLedger,
+    run_r1_mopso_with_shared_archive,
 )
 
 __all__ = [
-    "Candidate",
-    "CandidateBatch",
-    "CoastalInstance",
-    "ConstraintReport",
-    "DEFAULT_ARCHIVE_CAPACITY",
-    "DEFAULT_CONFIG",
-    "DEFAULT_DIMENSIONS",
-    "DEFAULT_FEASIBILITY_TOL",
-    "DEFAULT_FORBIDDEN_ZONES",
-    "DEFAULT_MIN_CLEARANCE",
-    "DEFAULT_MIN_SEPARATION",
-    "DEFAULT_NUM_STATIONS",
-    "EvaluationLedger",
-    "ExternalArchive",
-    "NUM_OBJECTIVES",
-    "OptimizationConfig",
-    "OptimizationRunResult",
-    "WolfStepDiagnostics",
-    "clip_positions",
-    "compute_a_parameter",
-    "compute_boundary_violation",
-    "compute_exclusion_violation",
-    "compute_separation_violation",
-    "constraint_status",
-    "crowding_distance",
-    "evaluate_constraints",
-    "evaluate_objectives",
-    "feasibility_dominates",
-    "feasibility_first_compare",
-    "generate_coastal_instance",
-    "generate_initial_population",
-    "instance_digest",
-    "is_feasible",
-    "load_coastal_instance",
-    "make_stream_rng",
-    "mogwo_wolf_update",
-    "non_dominated_mask",
-    "pareto_dominates",
-    "reshape_stations",
-    "run_mogwo",
-    "run_mopso_shared",
-    "run_random_search_shared",
-    "should_replace_personal_best",
-    "total_violation",
-    "validate_instance",
+    "ARCHIVE_CAPACITY", "BUDGET", "ConstraintReport", "DEFAULT_CAPACITY", "EvaluationLedger",
+    "ExternalArchive", "FEASIBILITY_TOL", "FORBIDDEN_CENTERS", "MIN_CLEARANCE",
+    "MIN_SEPARATION", "MOGWOResult", "POPULATION", "R1Foundation", "RUN_SEEDS",
+    "a_schedule", "clip_to_map", "constraint_status", "crowding_distance", "dominates",
+    "evaluate_constraints", "feasibility_first_compare", "load_r1_foundation",
+    "non_dominated_mask", "r1_objectives", "run_mogwo", "run_r1_mopso_with_shared_archive",
+    "should_replace_memory", "wolf_update",
 ]
