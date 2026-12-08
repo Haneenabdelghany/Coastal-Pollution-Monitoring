@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
@@ -14,6 +16,15 @@ from coastal_monitoring import (
 
 
 class TestR1Foundation(unittest.TestCase):
+    def test_missing_instance_explains_how_to_restore_it(self) -> None:
+        with TemporaryDirectory() as directory:
+            missing = Path(directory) / "missing-instance.npz"
+            with self.assertRaises(FileNotFoundError) as error:
+                load_r1_foundation(data_path=missing)
+            self.assertIn("Restore the committed data/r1_instance.npz", str(error.exception))
+            self.assertIn("Coastal_Pollution_Monitoring_Integrated.ipynb", str(error.exception))
+            self.assertFalse(missing.exists())
+
     def test_saved_instance_matches_r1_generator(self) -> None:
         r1 = load_r1_foundation()
         r1.verify()

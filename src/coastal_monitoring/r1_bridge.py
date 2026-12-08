@@ -1,7 +1,7 @@
 """Read-only bridge to the R1 foundation (Haneen Magdy Ata El-Ghany, 231000549).
 
 R2 builds on R1; it does not re-implement R1's work. This module therefore takes
-R1's definitions directly from ``Coastal_Pollution_Monitoring_R1.ipynb`` and R1's
+R1's definitions directly from ``Coastal_Pollution_Monitoring_Integrated.ipynb`` and R1's
 saved dataset ``data/r1_instance.npz``:
 
 * the notebook is parsed with :mod:`ast`; only the named class/function
@@ -33,10 +33,10 @@ from scipy.interpolate import RegularGridInterpolator
 from matplotlib.patches import Circle
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-R1_NOTEBOOK = REPO_ROOT / "Coastal_Pollution_Monitoring_R1.ipynb"
+R1_NOTEBOOK = REPO_ROOT / "Coastal_Pollution_Monitoring_Integrated.ipynb"
 R1_DATA = REPO_ROOT / "data" / "r1_instance.npz"
 
-#: R1 definitions R2 relies on, in the order they appear in R1's notebook.
+#: R1 definitions R2 relies on, in the order they appear in the integrated notebook.
 R1_DEFINITIONS: tuple[str, ...] = (
     "R1Settings",
     "SETTINGS",
@@ -97,7 +97,9 @@ def _build_namespace(notebook: Path, data_path: Path) -> types.ModuleType:
         raise FileNotFoundError(f"R1 notebook not found: {notebook}")
     if not data_path.is_file():
         raise FileNotFoundError(
-            f"R1 dataset not found: {data_path}. Execute the R1 notebook first; R2 never regenerates it."
+            f"R1 dataset not found: {data_path}. Restore the committed data/r1_instance.npz "
+            "from the project repository or a trusted copy to this path, then run "
+            "Coastal_Pollution_Monitoring_Integrated.ipynb; it does not regenerate the dataset."
         )
     module = types.ModuleType(f"coastal_monitoring._r1_notebook_{next(_module_counter)}")
     sys.modules[module.__name__] = module  # dataclasses resolve their module here

@@ -10,7 +10,7 @@ clipped mean of $X_1,X_2,X_3$. While $a>1$, $|A|$ can exceed 1 and pushes wolves
 (exploration). Expected share $1-1/a$; the notebook plots the observed share on top. Once $a\le1$ every
 step pulls toward the leaders.
 
-**2-4 min: live modification** (notebook Section 8, outside every budget, stored run unchanged):
+**2-4 min: live modification** (integrated notebook Section 7, outside every budget, stored run unchanged):
 * Leader selection: crowding tournaments vs uniform choice. In the executed run, tournaments drew about 0.51 of
   leaders from sparse/extreme members versus 0.29 for uniform choice.
 * Constraints: re-check the stored seed-0 layouts with `evaluate_constraints(..., min_separation=0.12)` or
@@ -23,9 +23,9 @@ baseline and the comparative study belong to R3.
 
 ## Likely questions
 
-**How do you know you did not change R1?** The R2 notebook hashes all R1 files before and after execution. R2
-reads R1's definitions without running R1's cells, and R1's own MOPSO run on R2's archive gives exactly
-R1's result.
+**How do you know you did not change R1?** The integrated notebook checks R1 file hashes around the R2 core
+and seed-study cells. R2 reads R1's definitions without running the cells, and R1's own MOPSO run on R2's
+archive gives exactly R1's result.
 
 **Why does clipping not guarantee feasibility?** It only keeps coordinates in [0,1]. Two clipped stations can
 still be closer than 0.08 or inside a 0.09 forbidden disk.

@@ -1,17 +1,17 @@
-# Coastal Pollution Monitoring - R1
+# Coastal Pollution Monitoring - Integrated R1 + R2
 
 **Team S2-03 | Dataset seed 2611 | Normalized simulation units**
 
 R1: Haneen Magdy Ata El-Ghany, student ID 231000549.
 
-This is a fresh, self-contained R1 implementation. Its **only executable
-source** is `Coastal_Pollution_Monitoring_R1.ipynb`. It contains data generation,
-validation and visualization, mathematical formulation, the three objectives,
-R1 constraint checks, MOPSO with locally defined support utilities, individual
-discussion material, and the Explainable Objective Functions (XOF) bonus.
-It contains no comparative algorithms or team-wide experimental protocol.
-An explicitly separate MOPSO-only study uses the assignment's optimizer seeds
-0--4 without replacing the original seed-0 demonstration.
+The canonical executable source is
+`Coastal_Pollution_Monitoring_Integrated.ipynb`. It combines R1's formulation,
+objectives, local MOPSO and Explainable Objective Functions (XOF) with R2's
+shared feasibility/archive infrastructure and MOGWO. The original R1 and R2
+algorithms remain distinct, and each keeps its own seed-0 run, seed study,
+results and validation evidence. R2's supporting Python modules remain under
+`src/coastal_monitoring/`. R3's Random Search baseline and team-wide comparative
+experiments are not included.
 
 ## Execute
 
@@ -20,13 +20,21 @@ Use Python 3.11 or later from this repository's root:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_R1.ipynb
+.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_Integrated.ipynb
 ```
 
 Alternatively, restart the selected Jupyter kernel and run all notebook cells.
-Execution regenerates only this R1 notebook's dataset and evidence under
-`data\` and `results\`. `docs\r1_results.md` is generated from actual execution.
-The committed notebook includes executed outputs.
+Execution loads and verifies the committed seed-2611 R1 dataset without
+overwriting it. If `data\r1_instance.npz` is missing, restore the committed file
+from the project repository or a trusted copy; the notebook does not regenerate it.
+
+**Warning:** A full run overwrites existing CSV evidence, including baseline
+tables, and refreshes figures under `results\` and reports under `docs\`. Run
+in a disposable repository copy to preserve current evidence. The notebook
+compares deterministic results with snapshots of the working-tree baseline CSVs,
+which may differ from their committed versions; runtime is excluded. See
+`reports\NOTEBOOK_CONSOLIDATION_REPORT.md` for the authoritative artifacts and
+an independent Git-blob comparison.
 
 ## Assignment parameters
 
@@ -91,8 +99,8 @@ safety. Five seeds on one fixed instance cannot establish optimizer superiority
 or generalization to other scenarios. Small outage effects
 do not establish redundancy; local sensitivity depends on feasible offsets.
 The repository's earlier implementation was removed in a dedicated cleanup
-commit. History remains available, but no earlier implementation or generated
-output is included in the new main tree.
+commit. History remains available, and the historical R2 figure is retained
+under `results\archive\figures\`.
 
 ## Submission evidence
 
@@ -107,9 +115,9 @@ contains concise model answers. [Quality audit](docs/r1_audit.md) documents
 the changes, evidence and remaining limitations.
 
 Before course submission, write and verify the personal contribution statement
-(at most 150 words) and rehearse the five-minute discussion. This R1 package is
-not the full-team submission; its scope deliberately excludes other assigned
-algorithm and experiment responsibilities.
+(at most 150 words) and rehearse the five-minute discussion. This integrated
+R1 and R2 package is not the full-team submission; R3's assigned algorithm and
+experiment responsibilities are outside its scope.
 
 ---
 
@@ -117,9 +125,10 @@ algorithm and experiment responsibilities.
 
 **R2: Khaled Tahawy Mohamed Metwally, student ID 231003483 | Team S2-03 | Dataset seed 2611**
 
-R2 continues the R1 flow and does not change any R1 file. The data (`data/r1_instance.npz`), the three
-objective functions and MOPSO are R1's and are used unchanged: `src/coastal_monitoring/r1_bridge.py` reads
-R1's definitions from `Coastal_Pollution_Monitoring_R1.ipynb` without running R1's cells. R2 adds:
+R2 continues the R1 flow. The data (`data/r1_instance.npz`), the three
+objective functions and MOPSO are R1's and are used unchanged:
+`src/coastal_monitoring/r1_bridge.py` reads R1's definitions from the integrated
+notebook without running its cells. R2 adds:
 
 - `constraints.py`: feasibility checks and total violation (equal to R1's `constraint_status` bit for bit);
 - `pareto.py`: feasibility-first Pareto dominance and crowding distance;
@@ -136,10 +145,11 @@ The Random Search baseline and the team experiments belong to R3 and are not par
 
 ```powershell
 python -m unittest discover -s tests -t . -v
-python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_R2.ipynb
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_Integrated.ipynb
 ```
 
-The notebook asserts that all R1 files have the same hash before and after it runs.
+The integrated notebook checks R1 artifact hashes around the R2 core and
+reproducibility runs, while separately validating R1's own seed study.
 
 - [R2 technical documentation](docs/r2_documentation.md)
 - [R2 executed results](docs/r2_results.md)

@@ -16,14 +16,16 @@ Team S2-03 | dataset seed 2611 | R2: Khaled Tahawy Mohamed Metwally (231003483)
 | MOGWO | **R2** | `mogwo.py` |
 | Random Search baseline, Rastrigin, 15-run study, Hypervolume, decision/stress | R3 | not implemented by R2 |
 
-`src/coastal_monitoring/r1_bridge.py` reads R1's notebook with Python's `ast` module and executes only R1's
+`src/coastal_monitoring/r1_bridge.py` reads `Coastal_Pollution_Monitoring_Integrated.ipynb` with Python's `ast` module and executes only R1's
 named definitions (`R1Settings`, `SETTINGS`, `CoastalData`, `create_coastal_data`, `data_digest`,
 `coastal_map`, `station_batch`, `objective_values`, `constraint_status`, `strictly_dominates`,
 `prefer_candidate`, `sparsity_scores`, `ParticleFront`, `check_front`, `ParticleResult`,
 `EvaluationLedger`, `optimize_particles`) in a private module. No R1 cell is run and no R1 file is
 written. If R1 renames one of these, the bridge stops with a clear error instead of silently diverging.
 
-The R2 notebook hashes all 27 R1 files at the start and asserts that the hashes are identical at the end.
+The integrated notebook checks that R2's core and seed-study cells preserve the R1 files. It refreshes the
+hash snapshot after R1's separate reproducibility study, so that study's intentional output updates are not
+mistaken for R2 modifications.
 
 ## 2. Constraints (`constraints.py`)
 
@@ -97,8 +99,10 @@ That is 30 + 99 x 30 = 3,000 evaluations. Generation 0 has no update, so its `a`
 
 ```powershell
 python -m unittest discover -s tests -t . -v
-python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_R2.ipynb
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_Integrated.ipynb
 ```
 
-The notebook writes `results/csv/r2_*.csv` (10 tables), `results/figures/r2_*.png` (8 figures) and
-`docs/r2_results.md`. It never writes an R1 file.
+The R2 sections write `results/csv/r2_*.csv` (10 tables), `results/figures/r2_*.png` (8 figures) and
+`docs/r2_results.md`. A full integrated-notebook run also refreshes R1 tables, figures and `docs/r1_results.md`.
+It overwrites the baseline CSV paths after taking working-tree snapshots; use a disposable copy to preserve
+existing evidence. The independent committed-baseline procedure is in `reports/NOTEBOOK_CONSOLIDATION_REPORT.md`.
