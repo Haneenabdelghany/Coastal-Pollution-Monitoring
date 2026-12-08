@@ -1,0 +1,11 @@
+check,status
+R1 definitions and saved seed-2611 instance loaded; instance equals R1 generator output,passed
+Shared evaluation ledger returns exactly R1 objective_values,passed
+"R2 violation equals R1 constraint_status bit for bit; 0.08, 0.09, 1e-9 and map edges hold",passed
+"Dominance, crowding and archive pruning equal R1 local rules; duplicates, infeasible and empty fallback handled",passed
+"Deterministic 300-evaluation MOGWO, linear a schedule and infeasible-budget accounting",passed
+"Seed-0 MOGWO: 30 initial wolves plus 99 updates, archive passes R1 check_front and R2 validation",passed
+R1's own MOPSO on R2's archive and constraints is identical to R1's run; Random Search interface contract holds,passed
+Live leader and constraint modifications leave the stored MOGWO run unchanged,passed
+MOGWO seeds 0-4 use separate budgets and archives and leave the seed-0 run unchanged,passed
+"R1 files, R1 data fingerprint and global random state unchanged; all R2 figures decode",passed

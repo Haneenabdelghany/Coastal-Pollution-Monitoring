@@ -110,3 +110,38 @@ Before course submission, write and verify the personal contribution statement
 (at most 150 words) and rehearse the five-minute discussion. This R1 package is
 not the full-team submission; its scope deliberately excludes other assigned
 algorithm and experiment responsibilities.
+
+---
+
+# Coastal Pollution Monitoring - R2 (MOGWO & Shared Optimization)
+
+**R2: Khaled Tahawy Mohamed Metwally, student ID 231003483 | Team S2-03 | Dataset seed 2611**
+
+R2 continues the R1 flow and does not change any R1 file. The data (`data/r1_instance.npz`), the three
+objective functions and MOPSO are R1's and are used unchanged: `src/coastal_monitoring/r1_bridge.py` reads
+R1's definitions from `Coastal_Pollution_Monitoring_R1.ipynb` without running R1's cells. R2 adds:
+
+- `constraints.py`: feasibility checks and total violation (equal to R1's `constraint_status` bit for bit);
+- `pareto.py`: feasibility-first Pareto dominance and crowding distance;
+- `archive.py`: shared feasible Pareto archive (capacity 100) with pruning, duplicate removal and
+  least-violation leader fallback;
+- `shared_interfaces.py`: shared `EvaluationLedger` (R1 objectives, every candidate counted) and the hook that
+  runs R1's own MOPSO on R2's archive; the result is identical to R1's run;
+- `mogwo.py`: MOGWO with 30 wolves, 3 archive leaders, and `a` falling from 2 to 0 over 99 updates
+  (3,000 evaluations per run).
+
+The Random Search baseline and the team experiments belong to R3 and are not part of R2.
+
+## Execute R2
+
+```powershell
+python -m unittest discover -s tests -t . -v
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_R2.ipynb
+```
+
+The notebook asserts that all R1 files have the same hash before and after it runs.
+
+- [R2 technical documentation](docs/r2_documentation.md)
+- [R2 executed results](docs/r2_results.md)
+- [R2 discussion preparation](docs/r2_discussion.md)
+- Evidence: `results/csv/r2_*.csv`, `results/figures/r2_*.png`

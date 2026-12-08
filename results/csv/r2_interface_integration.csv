@@ -1,0 +1,5 @@
+check,evaluations,feasible,archive_size,identical_to_r1
+"R1 MOPSO on R2 archive vs R1 MOPSO (seed 0, 3,000)",3000,1063,56,True
+"Uniform-sampling interface probe (seed 0, 300)",300,159,10,
+"Uniform-sampling interface probe (seed 1, 300)",300,162,20,
+"Uniform-sampling interface probe (seed 2, 300)",300,172,18,
