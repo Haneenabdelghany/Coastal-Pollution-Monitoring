@@ -1,0 +1,64 @@
+{
+  "completed": [
+    {
+      "method": "MOPSO",
+      "seed": 0
+    },
+    {
+      "method": "MOGWO",
+      "seed": 0
+    },
+    {
+      "method": "Random Search",
+      "seed": 0
+    },
+    {
+      "method": "MOPSO",
+      "seed": 1
+    },
+    {
+      "method": "MOGWO",
+      "seed": 1
+    },
+    {
+      "method": "Random Search",
+      "seed": 1
+    },
+    {
+      "method": "MOPSO",
+      "seed": 2
+    },
+    {
+      "method": "MOGWO",
+      "seed": 2
+    },
+    {
+      "method": "Random Search",
+      "seed": 2
+    },
+    {
+      "method": "MOPSO",
+      "seed": 3
+    },
+    {
+      "method": "MOGWO",
+      "seed": 3
+    },
+    {
+      "method": "Random Search",
+      "seed": 3
+    },
+    {
+      "method": "MOPSO",
+      "seed": 4
+    },
+    {
+      "method": "MOGWO",
+      "seed": 4
+    },
+    {
+      "method": "Random Search",
+      "seed": 4
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "scenarios": 12,
+  "pool_size": 722,
+  "extra_pool_evaluations": 2166,
+  "optimizer_evaluations_added": 0,
+  "exact_slice_verified": true,
+  "coordinates_unchanged": true,
+  "risk_effort_unchanged_per_candidate": true,
+  "all_selected_feasible": true,
+  "decision_rule_verified": true,
+  "required_stress_reproduced": true,
+  "credit_status": "Optional extension; rubric not available"
+}

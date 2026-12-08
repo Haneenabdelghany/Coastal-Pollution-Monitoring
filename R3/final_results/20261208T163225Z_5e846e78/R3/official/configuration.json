@@ -1,0 +1,43 @@
+{
+  "protocol": "official",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "budget": 3000,
+  "population": 30,
+  "updates": 99,
+  "archive_capacity": 100,
+  "reference": [
+    1.1,
+    1.1,
+    1.1
+  ],
+  "checkpoints": [
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    1800,
+    2100,
+    2400,
+    2700,
+    3000
+  ],
+  "initialization": "SeedSequence([seed,2611]).spawn(4)[0]",
+  "internal_streams": {
+    "MOPSO": "child 1",
+    "MOGWO": "child 2",
+    "Random Search": "child 3"
+  },
+  "runtime_scope": "wall time includes loader and observer copying; excludes validation/HV/postprocessing",
+  "quartiles": "NumPy method=linear; Hyndman-Fan type 7; IQR=Q3-Q1",
+  "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "pandas": "2.3.2"
+}

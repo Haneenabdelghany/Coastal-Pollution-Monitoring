@@ -1,0 +1,29 @@
+test_01_random_budget_and_denominator (test_r3.R3Contracts.test_01_random_budget_and_denominator) ... ok
+test_02_ledger_infeasible_and_overrun (test_r3.R3Contracts.test_02_ledger_infeasible_and_overrun) ... ok
+test_03_rastrigin_exact_budget (test_r3.R3Contracts.test_03_rastrigin_exact_budget) ... ok
+test_04_hv_empty_single_duplicate_dominated (test_r3.R3Contracts.test_04_hv_empty_single_duplicate_dominated) ... ok
+test_05_hv_two_overlapping_boxes (test_r3.R3Contracts.test_05_hv_two_overlapping_boxes) ... ok
+test_06_hv_independent_inclusion_exclusion (test_r3.R3Contracts.test_06_hv_independent_inclusion_exclusion) ... ok
+test_07_hv_reference_filter_and_invalid (test_r3.R3Contracts.test_07_hv_reference_filter_and_invalid) ... ok
+test_08_risk_cap_and_tie (test_r3.R3Contracts.test_08_risk_cap_and_tie) ... ok
+test_09_risk_fallback_and_empty (test_r3.R3Contracts.test_09_risk_fallback_and_empty) ... ok
+test_10_exact_stress_slice (test_r3.R3Contracts.test_10_exact_stress_slice) ... ok
+test_11_stress_fixed_coordinates (test_r3.R3Contracts.test_11_stress_fixed_coordinates) ... ok
+test_12_history_checkpoints_and_unpruned (test_r3.R3Contracts.test_12_history_checkpoints_and_unpruned) ... ok
+test_13_paired_initialization_and_independent_rng (test_r3.R3Contracts.test_13_paired_initialization_and_independent_rng) ... ok
+test_14_observer_mopso_equivalence (test_r3.R3Contracts.test_14_observer_mopso_equivalence) ... ok
+test_15_observer_mogwo_equivalence (test_r3.R3Contracts.test_15_observer_mogwo_equivalence) ... ok
+test_16_rng_adapter_contract_and_globals_unchanged (test_r3.R3Contracts.test_16_rng_adapter_contract_and_globals_unchanged) ... ok
+test_17_independent_objective_contract (test_r3.R3Contracts.test_17_independent_objective_contract) ... ok
+test_18_bilinear_ij_axes (test_r3.R3Contracts.test_18_bilinear_ij_axes) ... ok
+test_19_constraints_in_bounds_contract (test_r3.R3Contracts.test_19_constraints_in_bounds_contract) ... ok
+test_20_document_boundary_semantics (test_r3.R3Contracts.test_20_document_boundary_semantics) ... ok
+test_21_shared_archive_invariants_extremes_and_fallback (test_r3.R3Contracts.test_21_shared_archive_invariants_extremes_and_fallback) ... ok
+test_22_feasibility_pareto_crowding (test_r3.R3Contracts.test_22_feasibility_pareto_crowding) ... ok
+test_23_quartile_convention (test_r3.R3Contracts.test_23_quartile_convention) ... ok
+test_24_preservation (test_r3.R3Contracts.test_24_preservation) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.225s
+
+OK

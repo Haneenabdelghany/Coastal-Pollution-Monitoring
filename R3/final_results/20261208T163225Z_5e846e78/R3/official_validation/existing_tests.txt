@@ -1,0 +1,35 @@
+test_bitwise_equal_to_r1_constraint_status (tests.test_r2_constraints.TestConstraints.test_bitwise_equal_to_r1_constraint_status) ... ok
+test_clipping_does_not_repair_collisions (tests.test_r2_constraints.TestConstraints.test_clipping_does_not_repair_collisions) ... ok
+test_collocated_stations (tests.test_r2_constraints.TestConstraints.test_collocated_stations) ... ok
+test_constants_match_r1_settings (tests.test_r2_constraints.TestConstraints.test_constants_match_r1_settings) ... ok
+test_exact_separation_and_clearance_thresholds (tests.test_r2_constraints.TestConstraints.test_exact_separation_and_clearance_thresholds) ... ok
+test_rejects_malformed_input (tests.test_r2_constraints.TestConstraints.test_rejects_malformed_input) ... ok
+test_tolerance_and_map_bounds (tests.test_r2_constraints.TestConstraints.test_tolerance_and_map_bounds) ... ok
+test_counts_infeasible_and_guards_budget (tests.test_r2_mogwo_and_interfaces.TestLedger.test_counts_infeasible_and_guards_budget) ... ok
+test_a_schedule (tests.test_r2_mogwo_and_interfaces.TestMOGWO.test_a_schedule) ... ok
+test_archive_passes_r1_and_r2_checks (tests.test_r2_mogwo_and_interfaces.TestMOGWO.test_archive_passes_r1_and_r2_checks) ... ok
+test_exact_budget_and_progress (tests.test_r2_mogwo_and_interfaces.TestMOGWO.test_exact_budget_and_progress) ... ok
+test_same_start_as_r1_mopso_and_deterministic (tests.test_r2_mogwo_and_interfaces.TestMOGWO.test_same_start_as_r1_mopso_and_deterministic) ... ok
+test_missing_instance_explains_how_to_restore_it (tests.test_r2_mogwo_and_interfaces.TestR1Foundation.test_missing_instance_explains_how_to_restore_it) ... ok
+test_objectives_are_r1s_function (tests.test_r2_mogwo_and_interfaces.TestR1Foundation.test_objectives_are_r1s_function) ... ok
+test_saved_instance_matches_r1_generator (tests.test_r2_mogwo_and_interfaces.TestR1Foundation.test_saved_instance_matches_r1_generator) ... ok
+test_r1_mopso_on_r2_archive_is_identical_to_r1 (tests.test_r2_mogwo_and_interfaces.TestSharedInterfaces.test_r1_mopso_on_r2_archive_is_identical_to_r1) ... ok
+test_uniform_sampling_probe_through_shared_interface (tests.test_r2_mogwo_and_interfaces.TestSharedInterfaces.test_uniform_sampling_probe_through_shared_interface)
+Interface check only (budget + archive contract); the Random Search baseline is R3's. ... ok
+test_admit_refuses_wrong_feasibility_flags (tests.test_r2_pareto_and_archive.TestArchive.test_admit_refuses_wrong_feasibility_flags) ... ok
+test_duplicates_and_infeasible_rejected (tests.test_r2_pareto_and_archive.TestArchive.test_duplicates_and_infeasible_rejected) ... ok
+test_empty_archive_fallback_is_least_violation (tests.test_r2_pareto_and_archive.TestArchive.test_empty_archive_fallback_is_least_violation) ... ok
+test_guide_draws_like_r1_particle_front (tests.test_r2_pareto_and_archive.TestArchive.test_guide_draws_like_r1_particle_front) ... ok
+test_leaders_distinct_when_possible_and_safe_when_small (tests.test_r2_pareto_and_archive.TestArchive.test_leaders_distinct_when_possible_and_safe_when_small) ... ok
+test_pruning_to_capacity_keeps_extremes_and_matches_r1 (tests.test_r2_pareto_and_archive.TestArchive.test_pruning_to_capacity_keeps_extremes_and_matches_r1) ... ok
+test_validate_detects_mismatched_objectives (tests.test_r2_pareto_and_archive.TestArchive.test_validate_detects_mismatched_objectives) ... ok
+test_crowding_matches_r1_and_handles_zero_range (tests.test_r2_pareto_and_archive.TestDominance.test_crowding_matches_r1_and_handles_zero_range) ... ok
+test_dominance (tests.test_r2_pareto_and_archive.TestDominance.test_dominance) ... ok
+test_feasibility_first_matches_r1_prefer_candidate (tests.test_r2_pareto_and_archive.TestDominance.test_feasibility_first_matches_r1_prefer_candidate) ... ok
+test_memory_tie_is_seeded_coin (tests.test_r2_pareto_and_archive.TestDominance.test_memory_tie_is_seeded_coin) ... ok
+test_non_dominated_mask (tests.test_r2_pareto_and_archive.TestDominance.test_non_dominated_mask) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.199s
+
+OK

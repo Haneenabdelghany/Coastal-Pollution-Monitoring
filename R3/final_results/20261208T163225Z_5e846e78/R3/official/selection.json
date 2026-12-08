@@ -1,0 +1,105 @@
+{
+  "pool_rule": "Every final feasible archive member, all 15 runs, no pooling for per-run metrics; duplicates retained with provenance.",
+  "pool_size": 722,
+  "original": {
+    "pool_index": 68,
+    "method": "MOPSO",
+    "seed": 0,
+    "archive_index": 68,
+    "risk_cap": 0.35,
+    "fallback": false,
+    "stations": [
+      [
+        0.36476095533588904,
+        0.8797205171790363
+      ],
+      [
+        0.21825685439767012,
+        0.46045801752810556
+      ],
+      [
+        0.731921123377666,
+        0.1364586877366058
+      ],
+      [
+        0.21515838489718087,
+        0.19506418029980435
+      ],
+      [
+        0.7156937841059069,
+        0.3354021080343467
+      ],
+      [
+        0.49222043686603,
+        0.4118553186755721
+      ]
+    ],
+    "objectives": [
+      0.39965309125241255,
+      0.2866078458897055,
+      0.22343349657683712
+    ],
+    "total_violation": 0.0,
+    "feasible": true,
+    "in_bounds": true,
+    "minimum_station_separation": 0.1996041357778049,
+    "minimum_exclusion_center_distance": 0.09203497436128483,
+    "minimum_exclusion_boundary_clearance": 0.0020349743612848303
+  },
+  "stressed": {
+    "pool_index": 309,
+    "method": "MOPSO",
+    "seed": 2,
+    "archive_index": 26,
+    "risk_cap": 0.35,
+    "fallback": false,
+    "stations": [
+      [
+        0.37564858731598216,
+        0.84424473135175
+      ],
+      [
+        0.38383500829853423,
+        0.18994165248508466
+      ],
+      [
+        0.40818479914257805,
+        0.4789917360379915
+      ],
+      [
+        0.6485894639259604,
+        0.35997730334695666
+      ],
+      [
+        0.19418417484614908,
+        0.572496596880256
+      ],
+      [
+        0.6842079105355501,
+        0.028353811245901556
+      ]
+    ],
+    "objectives": [
+      0.41696381669052446,
+      0.2517774401834522,
+      0.21403088409364557
+    ],
+    "total_violation": 0.0,
+    "feasible": true,
+    "in_bounds": true,
+    "minimum_station_separation": 0.23353677697611697,
+    "minimum_exclusion_center_distance": 0.14959647080828015,
+    "minimum_exclusion_boundary_clearance": 0.05959647080828015
+  },
+  "selection_changed": true,
+  "original_member_under_stress": [
+    0.41987012702363025,
+    0.2866078458897055,
+    0.22343349657683712
+  ],
+  "stressed_member_under_original": [
+    0.41696381669052446,
+    0.2517774401834522,
+    0.21403088409364557
+  ]
+}

@@ -1,0 +1,465 @@
+You are a Senior Python Engineer and Swarm Intelligence research assistant.
+
+I am Ziyad Azzaz, responsible for R3 in our Coastal Pollution Monitoring final project.
+
+Our team has created a NEW repository and is implementing the project in Jupyter notebooks. R1 and R2 have already completed their work. Your task is to inspect their implementation, understand its interfaces, and complete my R3 responsibilities using their existing functions.
+
+Do not assume that code or results from another repository are present or valid here.
+
+==================================================
+1. CRITICAL RULE: PRESERVE ALL EXISTING WORK
+==================================================
+
+Do not edit, overwrite, rename, delete, reformat, clear outputs from, or save changes to any pre-existing file.
+
+This includes:
+- R1 and R2 notebooks.
+- Their Python modules.
+- Their datasets.
+- Existing requirements/configuration files.
+- Existing reports and documentation.
+
+Create new R3 files only.
+
+Before starting:
+1. Inspect git status.
+2. Identify all existing files and notebooks.
+3. Record hashes of the existing project files so preservation can be verified afterward.
+4. Identify any pre-existing uncommitted changes and leave them untouched.
+
+Do not execute a notebook in a way that saves changes to its original file. Use an in-memory execution or a temporary copy when necessary.
+
+Do not rewrite Git history, force-push, change repository visibility, or impersonate another team member.
+
+If additional dependencies are necessary, document them in a NEW R3 requirements file rather than changing existing requirements.
+
+==================================================
+2. UNDERSTAND THE PROJECT BEFORE IMPLEMENTING
+==================================================
+
+Read all available project specifications, team allocation documents, assignment instructions, notebooks and relevant source files.
+
+If available, read:
+- PROJECT_MASTER_SPECIFICATION.md
+- TEAM_WORK_ALLOCATION_AND_HANDOFF.md
+- AGENT_IMPLEMENTATION_PROMPT.md
+- The original course assignment workbook.
+
+Treat the supplied official specifications as the technical source of truth. Distinguish official requirements from assumptions and optional extensions.
+
+Inspect the actual implementation rather than assuming that “R1/R2 completed” means every requirement is correct.
+
+Produce a NEW file:
+R3_IMPLEMENTATION_PLAN.md
+
+It must explain:
+- Repository and notebook structure.
+- What R1 implemented.
+- What R2 implemented.
+- Existing function/class signatures.
+- Data structures and array shapes.
+- How objectives, constraints and archives connect.
+- How R3 will call these interfaces.
+- Any issues that could affect experiment validity.
+- A practical implementation and verification sequence.
+
+Continue implementing after writing the plan. Do not stop after analysis.
+
+==================================================
+3. PROJECT SUMMARY AND MATHEMATICAL CONTRACT
+==================================================
+
+Project:
+Multi-Objective Swarm Optimization for Coastal Pollution Monitoring Station Placement.
+
+This is a reproducible CPU-only simulation.
+
+We position six monitoring stations inside [0,1] × [0,1].
+Each station has two coordinates, giving a 12-dimensional decision vector.
+
+The synthetic instance uses official dataset seed 2611 and contains:
+- 30 sampling locations: nodes.shape = (30,2).
+- A 24-hour demand matrix: D.shape = (24,30).
+- A risk grid: g.shape = (40,).
+- A risk raster: R.shape = (40,40).
+- Depot: [0.5,0.5].
+- Exclusion centers: [[0.25,0.75],[0.75,0.25]].
+
+All values are normalized simulation units, not real geographic measurements.
+
+There are three minimization objectives:
+
+f1 — Worst-hour unmet demand:
+d_j = min_i ||station_i - node_j||
+c_j = exp(-d_j² / (2 × 0.12²))
+f1 = max over all 24 hours of:
+     sum_j D[t,j] × (1-c_j) / sum_j D[t,j]
+
+The maximum across hours is essential. Do not replace it with an average.
+
+f2 — Mean environmental exposure:
+Mean bilinearly interpolated raster risk across the six stations.
+The raster uses indexing="ij", so preserve the (g,g) interpolation axes.
+
+f3 — Deployment effort:
+sum_i ||station_i - depot|| / (6 × sqrt(2))
+
+Do not combine these objectives into a weighted sum.
+
+Constraints:
+- Coordinates inside [0,1].
+- Station-to-station separation >= 0.08.
+- Distance from each exclusion center >= 0.09.
+
+Total violation:
+V = sum over station pairs max(0,0.08-distance)
+  + sum over station/exclusion pairs max(0,0.09-distance)
+
+Feasible iff V <= 1e-9.
+Bounds must also be enforced/validated.
+
+Feasible candidates outrank infeasible candidates.
+Among infeasible candidates, lower violation wins.
+Feasible comparisons use strict Pareto dominance.
+
+The shared external archive:
+- Contains feasible, unique, non-dominated objective vectors only.
+- Preserves the corresponding 12-D decision vectors.
+- Has capacity 100.
+- Prunes the smallest crowding-distance entries.
+- Preserves objective extremes.
+- Uses seeded random tie-breaking.
+
+==================================================
+4. REUSE R1 AND R2 IMPLEMENTATIONS
+==================================================
+
+Expected responsibilities:
+
+R1:
+- Synthetic data generation.
+- Objective functions.
+- Data visualizations.
+- MOPSO.
+
+R2:
+- Constraints and feasibility.
+- Pareto comparison.
+- Crowding distance.
+- Shared external archive.
+- Leader selection and fallback.
+- MOGWO.
+
+Find their actual interfaces and reuse them.
+
+Prefer importing existing modules where possible.
+
+If functions exist only in notebooks:
+- Inspect cell dependencies and execution order.
+- Create a NEW, minimal R3 loading/integration layer if needed.
+- Load the required definitions without modifying the source notebooks.
+- Avoid accidentally executing embedded experiments or unrelated side effects.
+- Document the source notebook and relevant cells.
+- Verify loaded functions behave consistently with their source.
+
+Do not copy and maintain a second implementation of objectives, constraints, archives, MOPSO or MOGWO merely for convenience.
+
+A thin adapter may translate input/output formats. It must not silently change formulas, feasibility rules, optimizer behavior, archive semantics or evaluation budgets.
+
+If an existing implementation violates an official requirement:
+- Record concrete evidence.
+- Explain which R3 tasks are affected.
+- Do not silently repair or replace the implementation.
+- Continue independent work that remains valid.
+- Do not present experiments using a known-invalid implementation as official results.
+
+==================================================
+5. COMPLETE THE R3 NOTEBOOK
+==================================================
+
+Create a clearly named NEW notebook, such as:
+R3_Experiments_and_Decision_Analysis.ipynb
+
+Supporting NEW R3 modules are allowed when they make the notebook clearer and more reusable.
+
+The notebook must run top-to-bottom from a clean kernel with documented dependencies.
+
+Include:
+- Purpose and project explanation.
+- Imports and configuration.
+- Loading of the existing instance and R1/R2 functions.
+- Interface validation.
+- Baseline and sanity check.
+- Official experiments.
+- Metrics and convergence.
+- Visualizations.
+- Decision and stress analysis.
+- Interpretation and limitations.
+
+Use readable Markdown explanations and meaningful outputs. Do not create one enormous code cell.
+
+==================================================
+6. R3 IMPLEMENTATION REQUIREMENTS
+==================================================
+
+A. Uniform Random Search
+- Uniform sampling in [0,1]^12.
+- Exactly 3,000 evaluated candidates per run.
+- Reuse the shared objectives, constraints and capacity-100 archive.
+- Count infeasible candidates.
+- Record runtime and feasible-evaluation fraction.
+
+B. Rastrigin sanity check
+Implement the separate 2-D function:
+F(x,y) = 20 + x² + y²
+         - 10[cos(2πx) + cos(2πy)]
+
+Domain: [-5.12,5.12]².
+Known minimum: F(0,0)=0.
+
+Run single-objective PSO:
+- 30 particles.
+- Exactly 1,500 evaluations including initialization.
+- Plot the surface.
+- Report the actual best value and position.
+
+Document coefficients, velocity limits and seed as implementation assumptions where the assignment does not specify them. Exact zero is not required.
+
+C. Official repeated experiment
+Methods:
+- Existing MOPSO.
+- Existing MOGWO.
+- R3 Random Search.
+
+Seeds: [0,1,2,3,4].
+
+Exactly:
+- 15 runs total.
+- 3,000 evaluations per method/run.
+- Swarms: 30 initialization evaluations + 99 updates × 30.
+
+MOPSO and MOGWO must receive identical initial positions for each corresponding seed, using the existing APIs without changing their implementation.
+
+Separate initialization randomness from algorithm-internal randomness.
+
+Validate budget accounting from the implementation and returned records. Do not merely label a run “3000 evaluations” without evidence.
+
+D. Metrics
+For every run:
+- Final feasible archive size.
+- Final hypervolume using reference (1.1,1.1,1.1).
+- Feasible-evaluation fraction.
+- Wall-clock runtime.
+
+Final HV must use the capacity-limited final archive.
+
+Across five seeds:
+- Median and IQR for all four metrics.
+- Document the quartile convention.
+
+Validate hypervolume using hand-checkable examples.
+
+E. Convergence
+Checkpoints:
+[300,600,900,1200,1500,1800,2100,2400,2700,3000]
+
+Use cumulative feasible non-dominated history, separate from the pruned capacity-100 archive.
+
+Plot median best-so-far HV across five seeds for all methods.
+
+If the existing optimizers do not expose sufficient history or evaluation instrumentation, investigate whether their existing interfaces support read-only observation or compatible external instrumentation. Do not invent checkpoint values or interpolate missing observations as official measurements. Report any unresolved limitation.
+
+F. Visualizations
+Generate from actual data:
+- Rastrigin surface.
+- Pairwise Pareto plots: f1/f2, f1/f3, f2/f3.
+- Median historical HV convergence.
+- Selected six-station configuration with sampling nodes, risk, depot and exclusion zones.
+
+Check whether required R1 visualizations already exist:
+- Spatial sampling points over risk.
+- 24-hour demand.
+- A documented two-dimensional objective slice.
+
+If missing, create NEW supplementary outputs using the existing evaluation functions, or document the blocker. Do not modify existing figures or notebooks.
+
+==================================================
+7. DECISION AND OFFICIAL STRESS ANALYSIS
+==================================================
+
+Original selection:
+- Use feasible final archive candidates.
+- Filter f2 <= 0.35.
+- Choose minimum f1.
+- Break ties using lower f3.
+- If no candidate satisfies the risk cap, explicitly report this and select minimum f2 among feasible candidates.
+
+If choosing across methods/runs, document the candidate-pool rule and retain source method, seed and archive index. Do not silently mix archives or replace per-run metrics with pooled metrics.
+
+Report:
+- Six station coordinates.
+- f1, f2, f3.
+- Total violation.
+- Feasibility.
+- Bounds.
+- Minimum station separation.
+- Minimum exclusion clearance.
+
+Official stress:
+D_stressed = D.copy()
+D_stressed[8:12,0:10] *= 1.5
+
+Re-evaluate every member of the ORIGINAL decision archive/pool.
+Do not move coordinates.
+Keep f2 and f3 associated with the same candidates.
+Reapply the same decision rule.
+Do not rerun the optimizers for this required test.
+
+Compare:
+- Original and stressed selected members.
+- Objectives and feasibility.
+- Whether selection changed.
+- What the change means for coverage, risk and deployment effort.
+
+==================================================
+8. OUTPUTS, TESTING AND REPRODUCIBILITY
+==================================================
+
+Write NEW outputs in a separate R3 directory, avoiding collisions with existing files.
+
+Include:
+- Run summaries.
+- Final archive objectives and corresponding decisions.
+- Median/IQR metrics.
+- Convergence history.
+- Raw candidate/history records where available.
+- Original/stressed selected-solution records.
+- Configuration, seeds and dependency versions.
+- Figures.
+- Executed R3 notebook.
+- A concise final report, no more than five pages.
+- Exact setup and execution instructions.
+
+Test R3 logic and integration:
+- Random Search budget.
+- Rastrigin budget.
+- HV examples.
+- Feasible-fraction denominator.
+- Paired initialization.
+- Convergence checkpoints/history.
+- Risk-cap filtering, tie-break and fallback.
+- Exact demand stress slice.
+- Unchanged coordinates during stress.
+- Reopening generated result files.
+
+Start with a small development run in a separate output directory, then run the exact official protocol when prerequisites are valid.
+
+Never:
+- Fabricate results.
+- Hide failed runs.
+- Treat smoke runs as official.
+- Claim execution or test success without checking it.
+- Replace missing history with invented values.
+
+Before finishing, verify that all pre-existing files retain their original hashes. Clearly report any discrepancy.
+
+==================================================
+9. REQUIRED FINAL MARKDOWN AUDIT
+==================================================
+
+After implementation and verification, create a NEW file:
+
+R3_FINAL_REVIEW_AND_GAP_ANALYSIS.md
+
+This must be evidence-based and include:
+
+1. Executive status
+   - What R3 completed.
+   - What remains incomplete or blocked.
+   - Whether the full official protocol is valid.
+
+2. R1 review
+   - What exists and works.
+   - Missing requirements.
+   - Incorrect formulas or behavior, if any.
+   - Integration limitations.
+   - Exact notebook/cell/function references.
+   - Reproduction steps or numerical evidence.
+
+3. R2 review
+   - Constraint and feasibility correctness.
+   - Pareto/crowding/archive behavior.
+   - Leader selection and fallback.
+   - MOGWO settings and budget.
+   - Missing history/instrumentation where relevant.
+   - Exact evidence and references.
+
+4. Whole-project checklist
+   - Data and objectives.
+   - Constraints and archives.
+   - Algorithms and budgets.
+   - All 15 runs.
+   - Metrics and convergence.
+   - Required figures.
+   - Decision and stress analysis.
+   - Report, documentation and reproducibility.
+
+5. Findings table
+   Columns:
+   Finding ID | Component | Requirement | Evidence |
+   Impact | Severity | Suggested owner | Recommended fix
+
+   Classify findings as:
+   - Confirmed defect.
+   - Missing requirement.
+   - Integration limitation.
+   - Unverified assumption.
+   - Optional improvement.
+
+   Do not label something wrong solely because you prefer a different implementation style.
+
+6. Actual results
+   - Real test counts and failed tests.
+   - Completed/failed experiments.
+   - Actual median/IQR values when available.
+   - Selected configuration and stress outcome.
+   - Links to generated evidence.
+
+7. Optional extensions / possible “bonus” work
+   Clearly distinguish optional improvements from official requirements:
+   - Risk caps 0.25, 0.35 and 0.45.
+   - Additional stress multipliers 1.25× and 2×.
+   - Station-level explanations.
+   - A cautious paired statistical comparison, if justified.
+
+   Do not promise bonus marks unless the official rubric explicitly awards them.
+   Complete valid mandatory work before optional extensions.
+
+8. Preservation verification
+   - Existing-file hash comparison.
+   - Confirmation that original R1/R2 work was not modified.
+   - List of all newly created R3 files.
+
+9. Prioritized next actions
+   Separate:
+   - Must fix for correctness.
+   - Must complete for submission.
+   - Optional improvements.
+
+Do not edit R1/R2 to resolve findings. Describe the recommended changes so the responsible owners can review and implement them separately.
+
+==================================================
+10. FINAL RESPONSE
+==================================================
+
+Finish with a concise handoff containing:
+- What was implemented.
+- Which existing functions were reused.
+- Paths to the R3 notebook, results, figures, report and final gap-analysis Markdown.
+- Actual test results.
+- Official experiment completion status.
+- Main R1/R2 issues supported by evidence.
+- Remaining mandatory work and optional improvements.
+- Confirmation that pre-existing files were preserved.
+
+Start by inspecting the NEW repository. Continue through implementation and verification wherever the existing interfaces allow valid progress.
