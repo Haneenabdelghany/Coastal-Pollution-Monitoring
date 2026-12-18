@@ -1,0 +1,52 @@
+{
+  "protected_inputs_unchanged": 81,
+  "notebook": {
+    "cells": 105,
+    "executed_code_cells": 50,
+    "unchanged_scientific_cells": 45,
+    "embedded_pngs": 22
+  },
+  "dashboard_original_github_blob": "8711180a44aecdc20b7b16ed542277ad0bfb1f3a",
+  "embedded_data": {
+    "instance_exact": true,
+    "pool_layouts_exact": 722,
+    "official_runs_checked": 15,
+    "recorded_evaluations_checked": 45000,
+    "compact_replay_arrays": "exact equality after documented float32 display conversion",
+    "final_archive_memberships_exact": true,
+    "run_metrics_and_convergence_exact": true,
+    "rastrigin_metrics_exact": true,
+    "rastrigin_animation_coordinates": "within 0.0000005 of independently regenerated Python trace"
+  },
+  "offline_packaging": {
+    "embedded_files": 15,
+    "embedded_module_imports": 38,
+    "external_initial_resource_tags": 0,
+    "licenses_embedded": true
+  },
+  "javascript_model": {
+    "objective_layouts": 722,
+    "stress_pool_rescorings": 4,
+    "scenario_selections": 12,
+    "maximum_absolute_objective_error": 4.440892098500626e-16,
+    "fallback_checked": true,
+    "sandbox_smoke_runs": [
+      {
+        "method": "MOPSO",
+        "evaluations": 200,
+        "repeatable": true
+      },
+      {
+        "method": "MOGWO",
+        "evaluations": 200,
+        "repeatable": true
+      },
+      {
+        "method": "Random Search",
+        "evaluations": 200,
+        "repeatable": true
+      }
+    ],
+    "scope": "Sandbox smoke checks verify bounds, budget and deterministic replay; they do not assert NumPy RNG or full optimizer equivalence."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "review_date": "2026-12-18",
+  "browser": "Google Chrome on Windows",
+  "launch": "direct file:// URL; no development server",
+  "observed": [
+    "Story opening scene rendered",
+    "Map loaded with official chosen layout",
+    "Decision official baseline loaded",
+    "Stress test switched to MOPSO seed 2 archive layout 26 with f1 displayed 0.417",
+    "Results rendered correct medians 0.636 / 0.586 / 0.557",
+    "Official MOGWO replay advanced from round 1 to round 100 and 3000 evaluations",
+    "Sandbox initialized separately and showed explicit non-official label",
+    "Rastrigin surface, history chart, and final 0.000099 finding rendered"
+  ],
+  "limitations": [
+    "Full seven-minute story and all audio were not watched/listened to end",
+    "Not a complete browser/device compatibility or accessibility audit",
+    "Station-outage control was present; its offscreen click was not completed in this UI review.",
+    "No claim of full Python/JavaScript optimizer equivalence; sandbox uses its own RNG."
+  ]
+}
