@@ -20,7 +20,7 @@ when Run All is used. The web app is a single self-contained HTML file.
 
 - [Review and demonstration guide](Submission_Review/REVIEW_AND_DEMO_GUIDE.md):
   findings, validation, important limitations and a suggested presentation route.
-- [Final notebook changes and discussion guide](FINAL_NOTEBOOK_CHANGES_AND_DISCUSSION_GUIDE.md):
+- [Final notebook changes and discussion guide](docs/FINAL_NOTEBOOK_CHANGES_AND_DISCUSSION_GUIDE.md):
   full explanations of the integration and both additional sections.
 - [Core R3 report](R3/final_results/20261208T163225Z_5e846e78/R3/official/R3_Report.pdf):
   the core comparative study; the final notebook also covers the full team workflow
