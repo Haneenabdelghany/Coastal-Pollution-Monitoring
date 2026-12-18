@@ -105,4 +105,4 @@ python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.time
 The R2 sections write `results/csv/r2_*.csv` (10 tables), `results/figures/r2_*.png` (8 figures) and
 `docs/r2_results.md`. A full integrated-notebook run also refreshes R1 tables, figures and `docs/r1_results.md`.
 It overwrites the baseline CSV paths after taking working-tree snapshots; use a disposable copy to preserve
-existing evidence. The independent committed-baseline procedure is in `reports/NOTEBOOK_CONSOLIDATION_REPORT.md`.
+existing evidence. The independent committed-baseline procedure is in `docs/NOTEBOOK_CONSOLIDATION_REPORT.md`.
