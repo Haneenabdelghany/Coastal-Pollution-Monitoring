@@ -247,8 +247,8 @@
       "sha256": "59199b75cb95a9e46c4b799ed297a3427cdcf7f404066e9c4623efb94cea4b6d"
     },
     "R3/final_results/20261208T163225Z_5e846e78/R3/official/R3_Report.pdf": {
-      "bytes": 649534,
-      "sha256": "caf0c40eead0b8a7b2d8b8fd8ca3caea47e88ef7f0a15aadb13653363a01af48"
+      "bytes": 441548,
+      "sha256": "2879b0830547033d2ee0be8301f4b086317f1026e6e8b623230ee8755e88a7fd"
     },
     "R3/final_results/20261208T163225Z_5e846e78/R3/official/random_search_seed0_archive.csv": {
       "bytes": 12038,
@@ -371,8 +371,8 @@
       "sha256": "5d658c565ef2ba9642c8d3840d19a1722e0891f0b0f604db6813351dd6a98479"
     },
     "README.md": {
-      "bytes": 8189,
-      "sha256": "9d18c6f7ec016ceb6f906eae51cd735cbb75b3ba68a0ad7945a57a224f4e790e"
+      "bytes": 16308,
+      "sha256": "be348d00dfecd891d9880ccd0607ef6c1e875d1f30e7acd4b13f716c54da4512"
     },
     "reports/NOTEBOOK_CONSOLIDATION_REPORT.md": {
       "bytes": 11347,
