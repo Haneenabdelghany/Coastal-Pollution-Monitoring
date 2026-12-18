@@ -61,7 +61,7 @@ tables, and refreshes figures under `results\` and reports under `docs\`. Run
 in a disposable repository copy to preserve current evidence. The notebook
 compares deterministic results with snapshots of the working-tree baseline CSVs,
 which may differ from their committed versions; runtime is excluded. See
-`reports\NOTEBOOK_CONSOLIDATION_REPORT.md` for the authoritative artifacts and
+`docs\NOTEBOOK_CONSOLIDATION_REPORT.md` for the authoritative artifacts and
 an independent Git-blob comparison.
 
 ### Run the FINAL notebook
@@ -117,7 +117,7 @@ Evidence:
 - `R3/final_results/20261208T163225Z_5e846e78/official_validation/` holds the test logs.
 - `R3_FINAL_REVIEW_AND_GAP_ANALYSIS.md` is the full audit, findings F01 to F07, with the
   prioritized next actions. `R3_IMPLEMENTATION_PLAN.md` records the protocol decisions.
-- `FINAL_NOTEBOOK_CHANGES_AND_DISCUSSION_GUIDE.md` explains what the FINAL notebook changed,
+- `docs/FINAL_NOTEBOOK_CHANGES_AND_DISCUSSION_GUIDE.md` explains what the FINAL notebook changed,
   what it kept and how to discuss it.
 - Unit tests: 24 R3 tests plus 29 existing R1/R2 tests, all passing, zero failures and zero
   errors.
