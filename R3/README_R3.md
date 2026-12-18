@@ -21,7 +21,7 @@ The delivered reference study is in
 `R3/final_results/20261208T163225Z_5e846e78/R3/official/`.
 It includes the 15-run raw archives, summaries, figures, core report, and optional
 12-scenario sensitivity. Sibling `official_validation/` contains test logs.
-See `FINAL_NOTEBOOK_CHANGES_AND_DISCUSSION_GUIDE.md` for interpretation.
+See `docs/FINAL_NOTEBOOK_CHANGES_AND_DISCUSSION_GUIDE.md` for interpretation.
 
 `preservation_baseline.json` protects the 67 original R1/R2 files.
 `publication_preservation_baseline.json` additionally protects published runtime
