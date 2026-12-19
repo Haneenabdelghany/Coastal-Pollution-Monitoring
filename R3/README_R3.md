@@ -9,19 +9,13 @@ Create a clean Python 3.13 environment, then run:
 ```powershell
 py -3.13 -m venv R3/.venv313
 R3/.venv313/Scripts/python.exe -m pip install -r R3/requirements-r3.txt
-R3/.venv313/Scripts/python.exe -B R3/execute_final_notebook.py
+R3/.venv313/Scripts/python.exe -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 Coastal_Pollution_Monitoring_FINAL.ipynb
 ```
 
 Do not combine the root and R3 exact-pin requirements files. The final runner
 uses its own temporary kernel and runs the original code in an isolated copy.
-New runs go under `R3/final_results/<run-id>/`. Existing evidence is preserved.
+New runs go under `R3/final_results/<run-id>/`. The directory is generated during execution and is not required in source control.
 Do not run the original integrated notebook in place: its cells overwrite results.
-
-The delivered reference study is in
-`R3/final_results/20261208T163225Z_5e846e78/R3/official/`.
-It includes the 15-run raw archives, summaries, figures, core report, and optional
-12-scenario sensitivity. Sibling `official_validation/` contains test logs.
-See `docs/FINAL_NOTEBOOK_CHANGES_AND_DISCUSSION_GUIDE.md` for interpretation.
 
 `preservation_baseline.json` protects the 67 original R1/R2 files.
 `publication_preservation_baseline.json` additionally protects published runtime

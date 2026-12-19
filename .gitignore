@@ -15,4 +15,13 @@ R3/tmp/
 R3/final_results/
 R3/final_failed_execution.ipynb
 R3/final_kernel/
+.vscode/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+R3/tmp/
+R3/final_results/
+R3/final_failed_execution.ipynb
+R3/final_kernel/
 coverage_validation_*/
