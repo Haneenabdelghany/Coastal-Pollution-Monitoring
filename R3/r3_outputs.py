@@ -80,6 +80,45 @@ def make_figures(output):
     fig.suptitle('Decision rule: f2 <= 0.35, then minimize f1 (tie: lower f3)')
     fig.subplots_adjust(top=.81,wspace=.25,right=.88)
     fig.savefig(figures/'selected_configurations.png',bbox_inches='tight'); plt.close(fig)
+
+    # Separate, actual-result Pareto views for the two population-based methods.
+    selected=json.loads((output/'selection.json').read_text())
+    compromise=np.asarray(selected['original']['objectives'],float)
+    for method in ('MOPSO','MOGWO'):
+        archive_values=[]
+        final_infeasible=[]
+        seeds=sorted(pd.read_csv(output/'run_summary.csv').query("method == @method").seed.unique().tolist())
+        for seed in seeds:
+            slug=f"{method.lower().replace(' ','_')}_seed{seed}"
+            with np.load(output/f'{slug}_records.npz',allow_pickle=False) as saved:
+                values=saved['objectives'].copy()
+                feasible=saved['feasible'].copy()
+                final_start=len(feasible)-30
+                final_infeasible.append(values[final_start:][~feasible[final_start:]])
+            archive=pd.read_csv(output/f'{slug}_archive.csv')
+            archive_values.append(archive[['f1','f2','f3']].to_numpy())
+        archive_values=np.vstack(archive_values)
+        infeasible=np.vstack([x for x in final_infeasible if len(x)])
+        no_worse=np.all(archive_values[:,None,:]<=archive_values[None,:,:],axis=2)
+        better=np.any(archive_values[:,None,:]<archive_values[None,:,:],axis=2)
+        nondominated=~np.any(no_worse & better,axis=0)
+        front=archive_values[nondominated]
+        fig=plt.figure(figsize=(9,6))
+        ax=fig.add_subplot(111,projection='3d')
+        if len(infeasible):
+            ax.scatter(infeasible[:,0],infeasible[:,1],infeasible[:,2],
+                       c='#B0B0B0',s=10,alpha=.18,label='Final infeasible candidates')
+        ax.scatter(front[:,0],front[:,1],front[:,2],
+                   c=COLORS[method],s=35,alpha=.95,label='Feasible non-dominated archive')
+        if selected['original']['method']==method:
+            ax.scatter(*compromise,c='#FFD400',s=130,marker='*',edgecolors='black',
+                       label='Highlighted compromise',depthshade=False)
+        ax.set(xlabel='f1: unmet demand',ylabel='f2: exposure',zlabel='f3: deployment',
+               title=f'{method} final Pareto front | 5 seeds')
+        ax.grid(alpha=.15); ax.legend(loc='upper left',fontsize=8)
+        fig.tight_layout()
+        fig.savefig(figures/f'{method.lower()}_pareto_front.png'); plt.close(fig)
+
     return [p.name for p in sorted(figures.glob('*.png'))]
 
 

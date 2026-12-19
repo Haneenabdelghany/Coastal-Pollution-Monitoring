@@ -42,6 +42,8 @@ class ConstraintReport:
     boundary_violation: np.ndarray
     min_pair_distance: np.ndarray
     min_zone_distance: np.ndarray
+    coverage_fraction: np.ndarray
+    coverage_violation: np.ndarray
 
 
 def as_stations(vectors: np.ndarray, num_stations: int = NUM_STATIONS) -> np.ndarray:
@@ -65,10 +67,22 @@ def evaluate_constraints(
     min_separation: float = MIN_SEPARATION,
     min_clearance: float = MIN_CLEARANCE,
     tol: float = FEASIBILITY_TOL,
+    coverage_points: np.ndarray | None = None,
+    coverage_demand: np.ndarray | None = None,
+    coverage_radius: float = 0.12,
+    minimum_coverage_fraction: float | None = None,
 ) -> ConstraintReport:
-    """Evaluate map, separation and forbidden-zone constraints for a batch."""
-    if min_separation < 0 or min_clearance < 0 or tol < 0:
+    """Evaluate map, separation, forbidden-zone and optional coverage constraints.
+
+    The project does not define an official minimum coverage fraction.  When
+    ``minimum_coverage_fraction`` is omitted, coverage is reported but does not
+    alter feasibility, preserving the existing validated workflow.  The caller
+    may explicitly supply a required fraction for an approved study scenario.
+    """
+    if min_separation < 0 or min_clearance < 0 or tol < 0 or coverage_radius <= 0:
         raise ValueError("Thresholds and tolerance must be non-negative.")
+    if minimum_coverage_fraction is not None and not 0 <= minimum_coverage_fraction <= 1:
+        raise ValueError("minimum_coverage_fraction must lie in [0, 1].")
     stations = as_stations(vectors)
     zones = np.asarray(forbidden, dtype=float)
     n, m, _ = stations.shape
@@ -86,7 +100,33 @@ def evaluate_constraints(
     boundary = (np.maximum(-stations, 0) + np.maximum(stations - 1, 0)).sum(axis=(1, 2))
     inside = ((stations >= 0) & (stations <= 1)).all(axis=(1, 2))
 
-    total = separation + exclusion + boundary  # same accumulation order as R1
+    coverage_fraction = np.ones(n)
+    coverage_violation = np.zeros(n)
+    if coverage_points is not None:
+        points = np.asarray(coverage_points, dtype=float)
+        if points.ndim != 2 or points.shape[1] != 2 or len(points) == 0:
+            raise ValueError("coverage_points must be a non-empty (q, 2) array.")
+        distance = np.linalg.norm(points[None, :, None, :] - stations[:, None, :, :], axis=3)
+        kernel = np.exp(-0.5 * np.square(distance / coverage_radius))
+        coverage = kernel.max(axis=2)
+        cutoff = np.exp(-0.5)
+        if coverage_demand is None:
+            covered = coverage >= cutoff
+            weights = np.ones(len(points))
+        else:
+            demand = np.asarray(coverage_demand, dtype=float)
+            if demand.ndim == 2 and demand.shape[1] == len(points):
+                weights = demand.mean(axis=0)
+            elif demand.ndim == 1 and demand.shape[0] == len(points):
+                weights = demand
+            else:
+                raise ValueError("coverage_demand must match the coverage sampling nodes.")
+            covered = coverage >= cutoff
+        coverage_fraction = (covered * weights).sum(axis=1) / weights.sum()
+        if minimum_coverage_fraction is not None:
+            coverage_violation = np.maximum(minimum_coverage_fraction - coverage_fraction, 0)
+
+    total = separation + exclusion + boundary + coverage_violation
     return ConstraintReport(
         total_violation=total,
         is_feasible=inside & (total <= tol),
@@ -96,6 +136,8 @@ def evaluate_constraints(
         boundary_violation=boundary,
         min_pair_distance=min_pair,
         min_zone_distance=zone_distance.min(axis=(1, 2)) if n else np.empty(0),
+        coverage_fraction=coverage_fraction,
+        coverage_violation=coverage_violation,
     )
 
 
@@ -105,7 +147,14 @@ def constraint_status(
     min_separation: float = MIN_SEPARATION,
     min_clearance: float = MIN_CLEARANCE,
     tol: float = FEASIBILITY_TOL,
+    coverage_points: np.ndarray | None = None,
+    coverage_demand: np.ndarray | None = None,
+    coverage_radius: float = 0.12,
+    minimum_coverage_fraction: float | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Return ``(violation, feasible)`` for a batch: the same contract as R1's function."""
-    report = evaluate_constraints(vectors, forbidden, min_separation, min_clearance, tol)
+    report = evaluate_constraints(
+        vectors, forbidden, min_separation, min_clearance, tol,
+        coverage_points, coverage_demand, coverage_radius, minimum_coverage_fraction,
+    )
     return report.total_violation, report.is_feasible

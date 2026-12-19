@@ -32,7 +32,14 @@ RUN_SEEDS: tuple[int, ...] = (0, 1, 2, 3, 4)
 def r2_constraint_status_for_r1(vectors: np.ndarray, data: object = None):
     """R2 constraint check with the call signature of R1's ``constraint_status(vectors, data)``."""
     forbidden = load_r1_foundation().coast.excluded if data is None else data.excluded
-    return constraint_status(vectors, forbidden=forbidden)
+    coast = load_r1_foundation().coast if data is None else data
+    return constraint_status(
+        vectors,
+        forbidden=forbidden,
+        coverage_points=coast.points,
+        coverage_demand=coast.demand,
+        coverage_radius=0.12,
+    )
 
 
 class EvaluationLedger:

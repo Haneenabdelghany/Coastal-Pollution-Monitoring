@@ -71,6 +71,33 @@ class TestConstraints(unittest.TestCase):
             with self.assertRaises(ValueError):
                 constraint_status(bad)
 
+    def test_optional_coverage_constraint_uses_existing_data_and_radius(self) -> None:
+        batch = np.random.default_rng(17).uniform(0, 1, (100, 12))
+        report = evaluate_constraints(
+            batch,
+            forbidden=self.r1.coast.excluded,
+            coverage_points=self.r1.coast.points,
+            coverage_demand=self.r1.coast.demand,
+            coverage_radius=self.r1.settings.service_width,
+            minimum_coverage_fraction=1.0,
+        )
+        self.assertTrue(((report.coverage_fraction >= 0) & (report.coverage_fraction <= 1)).all())
+        self.assertTrue((report.coverage_violation >= 0).all())
+        np.testing.assert_allclose(
+            report.coverage_violation,
+            np.maximum(1.0 - report.coverage_fraction, 0),
+            rtol=0,
+            atol=1e-12,
+        )
+        unbounded = evaluate_constraints(
+            batch,
+            forbidden=self.r1.coast.excluded,
+            coverage_points=self.r1.coast.points,
+            coverage_demand=self.r1.coast.demand,
+            coverage_radius=self.r1.settings.service_width,
+        )
+        np.testing.assert_array_equal(unbounded.coverage_violation, np.zeros(100))
+
 
 if __name__ == "__main__":
     unittest.main()

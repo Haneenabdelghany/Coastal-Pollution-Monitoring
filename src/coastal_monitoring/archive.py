@@ -33,12 +33,22 @@ class ExternalArchive:
 
     def __init__(self, capacity: int | None = DEFAULT_CAPACITY,
                  generator: np.random.Generator | None = None,
-                 tol: float = FEASIBILITY_TOL) -> None:
+                 tol: float = FEASIBILITY_TOL,
+                 forbidden: np.ndarray | None = None,
+                 coverage_points: np.ndarray | None = None,
+                 coverage_demand: np.ndarray | None = None,
+                 coverage_radius: float = 0.12,
+                 minimum_coverage_fraction: float | None = None) -> None:
         if capacity is not None and capacity < 1:
             raise ValueError("Capacity must be a positive integer or None (unbounded).")
         self.capacity = capacity
         self.generator = generator if generator is not None else np.random.default_rng()
         self.tol = tol
+        self.forbidden = forbidden
+        self.coverage_points = coverage_points
+        self.coverage_demand = coverage_demand
+        self.coverage_radius = coverage_radius
+        self.minimum_coverage_fraction = minimum_coverage_fraction
         self.locations = np.empty((0, DIMENSIONS))
         self.values = np.empty((0, 3))
         self.violations = np.empty(0)
@@ -60,6 +70,16 @@ class ExternalArchive:
         violations = np.atleast_1d(np.asarray(violations, dtype=float))
         if not (len(positions) == len(objectives) == len(violations)):
             raise ValueError("positions, objectives and violations must have equal length.")
+        if self.coverage_points is not None or self.minimum_coverage_fraction is not None:
+            report = evaluate_constraints(
+                positions,
+                forbidden=self.forbidden if self.forbidden is not None else np.array([[0.25, 0.75], [0.75, 0.25]]),
+                coverage_points=self.coverage_points,
+                coverage_demand=self.coverage_demand,
+                coverage_radius=self.coverage_radius,
+                minimum_coverage_fraction=self.minimum_coverage_fraction,
+            )
+            violations = report.total_violation
         inside = ((positions >= 0) & (positions <= 1)).all(axis=1)
         ok = inside & (violations <= self.tol)
         if feasible is not None:
@@ -92,7 +112,14 @@ class ExternalArchive:
 
     def admit(self, locations: np.ndarray, values: np.ndarray, viable: np.ndarray) -> int:
         """R1 ``ParticleFront.admit`` interface; violations are recomputed, never assumed."""
-        violation, feasible = constraint_status(locations)
+        violation, feasible = constraint_status(
+            locations,
+            forbidden=self.forbidden if self.forbidden is not None else np.array([[0.25, 0.75], [0.75, 0.25]]),
+            coverage_points=self.coverage_points,
+            coverage_demand=self.coverage_demand,
+            coverage_radius=self.coverage_radius,
+            minimum_coverage_fraction=self.minimum_coverage_fraction,
+        )
         viable = np.asarray(viable, dtype=bool)
         if not np.array_equal(viable, feasible):
             raise ValueError("Caller's feasibility flags disagree with R2's constraint check.")
